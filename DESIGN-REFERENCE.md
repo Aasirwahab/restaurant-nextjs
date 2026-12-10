@@ -12,7 +12,7 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 | 20 seconds: kitchen and feasts | Media panel and four horizontally scrollable mobile feast cards |
 | 25–30 seconds: menu book | Closed cover, open spread, chapter controls, turn transition, and readable single-page phone layout |
 | 35 seconds: reservation | Responsive booking preview with date, time, zone, guest count, contact fields, and planned order summary |
-| 40 seconds: cocktails | Desktop and mobile scroll-driven reel, time-based smoothing and fixed card angles, eight distinct editorial images, orange numbers, changing headline, curved SVG ribbon with moving text and pointer deflection; native rail with reduced motion |
+| 40 seconds: cocktails | Desktop and mobile scroll-driven reel, time-based smoothing and fixed card angles, eight distinct editorial images, orange numbers, independent timed type/hold/delete headline with caret, curved SVG ribbon with moving text and pointer deflection; native rail with reduced motion |
 | 45–50 seconds: offers and bar nights | Automatically rotating landscape/portrait dining posters with dots, arrows and pause control; compact continuously looping night cards, day pills and white caption bars; hover/tap details pause the loop |
 | 55 seconds: fire and steam | Two lazy, muted reference-derived video loops, self-sweeping divider that yields to pointer/keyboard input, station captions, central booking CTA, venue link, moving outline text above and below |
 

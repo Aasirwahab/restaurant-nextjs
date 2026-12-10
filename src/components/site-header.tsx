@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { BrandMark } from './brand-mark';
+import { CartDrawer } from './cart-drawer';
 
 const links=[{id:'home',label:'Home',href:'/'},{id:'cocktails',label:'Cocktails',href:'/#cocktails'},{id:'menu',label:'Menu',href:'/menu'},{id:'kitchen',label:'Kitchen',href:'/#kitchen'}];
 export function SiteHeader(){
@@ -28,6 +29,7 @@ export function SiteHeader(){
  return <header className="header">
   <Link href="/" className="logo" aria-label="The Wok home" onClick={()=>select('home')}><BrandMark/></Link>
   <nav className="desktop-navigation" aria-label="Main navigation">{links.map(link=><Link key={link.id} href={link.href} aria-current={active===link.id?'page':undefined} onClick={()=>select(link.id)}>{link.label}</Link>)}</nav>
+  <CartDrawer onOpen={()=>{if(mobile.current)mobile.current.open=false;}}/>
   <Link className="button yellow header-booking" href="/#booking">Book a table <span aria-hidden="true">↗</span></Link>
   <details className="mobile-header-menu" ref={mobile}>
    <summary aria-label="Toggle navigation menu" aria-controls="mobile-navigation"><span/><span/></summary>
