@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Booking } from '@/components/experience';
 import { CravingNavigation } from '@/components/craving-navigation';
+import { FeaturedOffers } from '@/components/featured-offers';
 import { RotatingHero } from '@/components/rotating-hero';
 import { TableExperience, MenuBook, CocktailReel, DiningStrips, BarNights, FireSteam } from '@/components/reference-scenes';
 import { dishes, photo, money } from '@/content/site';
@@ -20,7 +21,7 @@ export default function Home() {
   <MenuBook/>
   <Booking/>
   <CocktailReel/>
-  <section className="offer section"><span>点心</span><div><p className="eyebrow">A slower kind of weekend</p><h2>One more basket.<br/>One more story.</h2><p>Hand-folded dim sum. Tea that keeps coming.<br/>Explore the dishes that make a long lunch.</p><Link href="/menu" className="button crimson">Find your favourites ↗</Link></div></section>
+  <FeaturedOffers/>
   <BarNights/>
   <FireSteam/>
  </main>;
