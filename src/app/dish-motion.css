@@ -22,6 +22,35 @@ html[data-dish-transfer="active"] #table{pointer-events:none}
 .sharing-plate img{object-fit:cover}
 .sharing-plate>span{min-width:28px;text-align:center;box-shadow:0 2px 7px #351a1640;font-weight:700}
 .sharing-plate.dish-landing{animation:dish-land .5s cubic-bezier(.2,.7,.2,1) both}
+.mobile-table-total,.table-card-count{display:none}
+.table-plate-remove{position:absolute;right:-4px;top:-4px;display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:50%;background:#ad153e;color:#fff;font-size:15px;line-height:1;z-index:2;box-shadow:0 2px 5px #58162422}
+@media(max-width:700px){
+ .reference-table{padding:38px 5% 24px;gap:20px;overflow:hidden}
+ .reference-table .table-preview{max-width:430px;margin:0 auto}
+ .reference-table .sharing-table{border-width:11px;box-shadow:0 12px 20px #4b291b26}
+ .reference-table .table-preview>p,.reference-table .table-dishes>.eyebrow{display:none}
+ .reference-table .table-dishes h2{font-size:29px;line-height:1;margin:10px 0 13px}
+ .reference-table .table-dishes .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin-bottom:14px;padding-bottom:4px;scrollbar-width:none}
+ .reference-table .tabs::-webkit-scrollbar{display:none}
+ .reference-table .tabs button{white-space:nowrap;flex-shrink:0;font-size:8px;padding:8px 11px;text-transform:uppercase;letter-spacing:.35px}
+ .reference-table .dish-rows{display:flex;gap:10px;overflow-x:auto;padding:3px 1px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .reference-table .dish-rows::-webkit-scrollbar{display:none}
+ .reference-table .dish-rows article{position:relative;flex:0 0 calc((100% - 20px)/3);min-width:96px;display:grid;grid-template-columns:1fr auto;align-content:start;gap:6px 3px;padding:10px 8px 8px;border:1px solid #e8dacf;border-radius:10px;background:#fff;scroll-snap-align:start;box-shadow:0 3px 9px #7d4c2510}
+ .reference-table .dish-thumb{width:58px;height:58px;grid-column:1/-1;justify-self:center;flex-shrink:0}
+ .reference-table .dish-rows article>div:nth-child(2){grid-column:1/-1;min-width:0}
+ .reference-table .dish-rows h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;line-height:1.2}
+ .reference-table .dish-rows p{display:none}
+ .reference-table .dish-rows strong{font-size:18px;align-self:center;line-height:1}
+ .reference-table .dish-rows button{width:25px;height:25px;font-size:17px;line-height:1;padding:0;justify-self:end}
+ .reference-table .table-card-count{display:grid;place-items:center;position:absolute;right:5px;top:5px;min-width:16px;height:16px;padding:0 3px;border-radius:50%;background:#b51440;color:#fff;font-size:8px}
+ .reference-table .table-dishes>.text-link,.reference-table .paper-ticket{display:none}
+ .reference-table .mobile-table-total{display:flex;align-items:center;gap:12px;width:100%;background:#fff0d7;border-radius:10px;padding:10px 12px;box-shadow:0 4px 14px #80511814}
+ .mobile-table-total>div{flex-shrink:0;display:flex;flex-direction:column}
+ .mobile-table-total>div>span{font-size:7px;letter-spacing:1px;text-transform:uppercase;color:#9b7459;line-height:1}
+ .mobile-table-total strong{font-family:var(--font-display);font-size:26px;line-height:1.2;color:#ae173b}
+ .reference-table .mobile-table-total .button{flex:1;justify-content:space-between;gap:5px;padding:13px 12px;font-size:8px;letter-spacing:.5px;white-space:nowrap}
+ .table-plate-remove{width:20px;height:20px;font-size:14px}
+}
 html[data-motion="full"] .sharing-plate.dish-landing{animation:dish-land .5s cubic-bezier(.2,.7,.2,1) both!important}
 .table-empty-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#81593d;text-align:center}
 .table-empty-message>span{font-size:46px;line-height:1;margin-bottom:14px;opacity:.5}
