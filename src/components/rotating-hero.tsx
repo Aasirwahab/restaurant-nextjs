@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import Image from 'next/image';
-import { dishes, money, photo } from '@/content/site';
+import { money, photo } from '@/content/site';
+import { useMenu } from './menu-context';
 import { dishDetails } from '@/content/dish-details';
 import { OpeningSequence, type OpeningPhase } from './opening-sequence';
 import { PaintedRing } from './painted-ring';
@@ -14,6 +15,7 @@ import { dishThemes, dishBackground } from '@/content/dish-themes';
 import { useDishTransfer } from './use-dish-transfer';
 
 export function RotatingHero() {
+ const {dishes}=useMenu();
  const [step,setStep] = useState(2);
  const [phase,setPhase] = useState<OpeningPhase>('loading');
  const [detail,setDetail] = useState(false);

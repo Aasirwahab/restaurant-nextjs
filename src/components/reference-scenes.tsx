@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { categories, dishes, money, photo } from '@/content/site';
+import { money, photo } from '@/content/site';
+import { useMenu } from './menu-context';
 import { useTableOrder } from './table-order';
 function tablePosition(i:number,total:number){
  if(total===1)return{x:50,y:50};
@@ -13,8 +14,9 @@ function tablePosition(i:number,total:number){
 }
 
 export function TableExperience() {
+ const {dishes,categories}=useMenu();
  const [category,setCategory]=useState('Dim sum');
- useEffect(()=>{function choose(event:Event){const next=(event as CustomEvent<string>).detail;if(categories.includes(next))setCategory(next);}window.addEventListener('wok-category',choose);return()=>window.removeEventListener('wok-category',choose);},[]);
+ useEffect(()=>{function choose(event:Event){const next=(event as CustomEvent<string>).detail;if(categories.includes(next))setCategory(next);}window.addEventListener('wok-category',choose);return()=>window.removeEventListener('wok-category',choose);},[categories]);
  const {order,update,clear}=useTableOrder();
  const selected=dishes.filter(d=>order[d.id]>0);
  const count=selected.reduce((sum,d)=>sum+order[d.id],0);
@@ -26,8 +28,8 @@ export { MenuBook } from './menu-book';
 
 export { CocktailReel, BarNights, FireSteam } from './bar-scenes';
 
-const strips=[{name:'Roast duck',image:dishes[3].image},{name:'Dim sum',image:dishes[2].image},{name:'From the wok',image:dishes[1].image},{name:'Noodles & rice',image:dishes[4].image},{name:'The bar',image:'photo-1513558161293-cdaf765edfd7'},{name:'Long tables',image:'photo-1517248135467-4c7edcad34c4'}];
+const strips=[{name:'Roast duck',image:'/images/dishes/cantonese-roast-duck.webp'},{name:'Dim sum',image:'/images/dishes/truffle-bao.webp'},{name:'From the wok',image:'/images/dishes/kung-pao-prawns.webp'},{name:'Noodles & rice',image:'/images/dishes/xo-prawn-rice.webp'},{name:'The bar',image:'photo-1513558161293-cdaf765edfd7'},{name:'Long tables',image:'photo-1517248135467-4c7edcad34c4'}];
 export function DiningStrips(){const [active,setActive]=useState(1);return <section className="section reference-dining"><p className="eyebrow">Food & drinks</p><h2>Dining at The Wok.</h2><p>A concise kitchen menu. Honest plates. A seat for everyone.</p><div className="expanding-strips">{strips.map((s,i)=><button key={s.name} className={active===i?'expanded':''} aria-expanded={active===i} onMouseEnter={()=>setActive(i)} onFocus={()=>setActive(i)} onClick={()=>setActive(i)}><Image src={photo(s.image)} alt="" fill sizes="(max-width:700px) 90vw, 45vw"/><span>{s.name}</span></button>)}</div></section>;}
 
 
-export function PreorderSummary(){const {order}=useTableOrder();const selected=dishes.filter(d=>order[d.id]>0);const total=selected.reduce((sum,d)=>sum+order[d.id]*d.price,0);return selected.length?<aside className="preorder-summary"><strong>Your planned table · {money(total)}</strong><p>{selected.map(d=>`${order[d.id]} × ${d.name}`).join(' · ')}</p><small>This selection is saved in this tab. A reservation has not been submitted.</small></aside>:null;}
+export function PreorderSummary(){const {dishes}=useMenu();const {order}=useTableOrder();const selected=dishes.filter(d=>order[d.id]>0);const total=selected.reduce((sum,d)=>sum+order[d.id]*d.price,0);return selected.length?<aside className="preorder-summary"><strong>Your planned table · {money(total)}</strong><p>{selected.map(d=>`${order[d.id]} × ${d.name}`).join(' · ')}</p><small>This selection is saved in this tab. A reservation has not been submitted.</small></aside>:null;}

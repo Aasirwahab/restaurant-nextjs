@@ -6,8 +6,12 @@ Next.js App Router, React, TypeScript, Tailwind CSS 4, and a custom responsive d
 
 ```sh
 npm ci
+cp .env.example .env.local   # then set DATABASE_URL to your Neon connection string
+npm run db:setup             # creates tables and loads demo data (empty database only)
 npm run dev
 ```
+
+The menu is read from Postgres (`src/lib/menu.ts`) and cached for 5 minutes. Schema: `db/migrations/`. Demo data: `db/seed.sql`. Prices are stored in fils (AED × 100).
 
 Open http://localhost:3000. Validate with `npm run lint`, `npm run typecheck`, and `npm run build`.
 

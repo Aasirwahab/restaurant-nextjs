@@ -4,17 +4,21 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { categories, dishes, money, photo } from '@/content/site';
+import { money, photo } from '@/content/site';
+import { useMenu } from './menu-context';
 
-const chapters=categories.slice(1);
+/** Chapters are the categories that currently have dishes. */
+function useChapters(){const {categories,dishes}=useMenu();return {dishes,chapters:categories.slice(1).filter(c=>dishes.some(d=>d.category===c))};}
 type Turn={next:number;direction:1|-1;progress:number;settling:boolean;complete:boolean};
 
 function BookPage({chapter,side}:{chapter:number;side:'photo'|'list'}){
+ const {dishes,chapters}=useChapters();
  const items=dishes.filter(d=>d.category===chapters[chapter]);
  return side==='photo'?<div className="book-page book-photo"><div><Image src={photo(items[0].image)} alt={chapters[chapter]} fill sizes="(max-width:700px) 45vw, 460px"/></div><span lang="zh">鑊氣</span><h3>{chapters[chapter]}</h3><p>At full flame. By hand. To order.<br/>The way it should be.</p><small>{String(chapter*2+2).padStart(2,'0')}</small></div>:<div className="book-page book-list"><p className="eyebrow">Chapter {chapter+1}</p><h3>{chapters[chapter]}</h3><p className="book-note">Fresh ingredients. A little patience. A lot of soul.</p>{items.map(d=><article key={d.id}><div><h4>{d.name}</h4><span/><strong>{money(d.price)}</strong></div><p>{d.description}</p></article>)}<p className="book-dietary">Please ask our team about allergens and dietary requirements.</p><Link href="/menu">Read the full menu ↗</Link><small>{String(chapter*2+3).padStart(2,'0')}</small></div>;
 }
 
 export function MenuBook(){
+ const {chapters}=useChapters();
  const [chapter,setChapter]=useState(0);const [turn,setTurn]=useState<Turn|null>(null);
  const current=useRef<Turn|null>(null);const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const gesture=useRef<{x:number;y:number;time:number;direction:1|-1|null}|null>(null);const ignoreClick=useRef(0);

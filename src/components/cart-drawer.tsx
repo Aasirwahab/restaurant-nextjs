@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingBag, X, Plus, Minus, Trash2, ArrowUpRight } from 'lucide-react';
-import { dishes, money, photo } from '@/content/site';
+import { money, photo } from '@/content/site';
+import { useMenu } from './menu-context';
 import { useTableOrder } from './table-order';
 
 export function CartDrawer({onOpen}:{onOpen?:()=>void}){
- const {order,update,clear}=useTableOrder();const dialog=useRef<HTMLDialogElement>(null);const [open,setOpen]=useState(false);
+ const {dishes}=useMenu();const {order,update,clear}=useTableOrder();const dialog=useRef<HTMLDialogElement>(null);const [open,setOpen]=useState(false);
  const selected=dishes.filter(d=>order[d.id]>0),count=selected.reduce((sum,d)=>sum+order[d.id],0),total=selected.reduce((sum,d)=>sum+order[d.id]*d.price,0);
  useEffect(()=>{if(!open)return;const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous;};},[open]);
  function close(){dialog.current?.close();}
