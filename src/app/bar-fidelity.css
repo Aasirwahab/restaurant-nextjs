@@ -1,0 +1,140 @@
+.bar-photo{position:absolute;inset:0;background-image:url('/images/bar/editorial-atlas.webp');background-size:400% 200%;background-repeat:no-repeat}
+.refined-cocktails{background:#fff;height:320svh}
+.refined-cocktails .reel-sticky{padding-top:90px;min-height:680px}
+.elastic-ribbon{height:76px;width:110%;margin-left:-5%;filter:drop-shadow(0 9px 8px #4b142f28)}
+.elastic-ribbon svg{width:100%;height:100%;overflow:visible}
+.ribbon-cloth{fill:#5f1126}
+.elastic-ribbon text{fill:#f6ead4;font-family:var(--font-display);font-size:16px;letter-spacing:5px;dominant-baseline:middle}
+.elastic-ribbon .ribbon-star{fill:#ffc622}
+.cocktail-title{margin:15px 5% 0;position:relative;z-index:0}
+.cocktail-title p{font-size:10px;color:var(--crimson);text-transform:uppercase;letter-spacing:1.8px;margin-bottom:5px}
+.cocktail-title h2{font-family:var(--font-body);font-weight:900;color:#b30e3f;font-size:clamp(48px,5.5vw,88px);line-height:.87;letter-spacing:-2px;margin:0}
+.refined-cocktails .drink-track{position:relative;z-index:1;padding:18px 5vw 65px;margin-top:-35px;gap:32px}
+.refined-cocktails .drink-track article{width:clamp(230px,19.5vw,345px);height:clamp(310px,26vw,440px);border-radius:15px;overflow:visible;transform:translateY(var(--lift)) rotate(calc(var(--tilt) + var(--reel-wobble,0deg)));box-shadow:0 18px 22px #48272d30}
+.refined-cocktails .drink-track .bar-photo{border-radius:15px}
+.refined-cocktails .drink-track article::after{content:'';position:absolute;inset:45% 0 0;border-radius:0 0 15px 15px;background:linear-gradient(transparent,#190b0955);pointer-events:none}
+.refined-cocktails .drink-track article>span{font-size:65px;top:-40px;right:9px;color:#ef3e15;z-index:3}
+.refined-cocktails .drink-track h3{z-index:2;font-size:clamp(27px,2.5vw,40px);line-height:.98;bottom:22px;left:18px;right:10px;text-shadow:0 2px 3px #27110a55}
+.refined-cocktails .reel-progress{color:#a81732;bottom:24px;background:#f7eee7;border-radius:20px;padding:7px 14px;gap:12px;font-weight:700}
+.refined-cocktails progress{appearance:none;border:0;background:#e4b8c1;width:90px;height:3px}
+.refined-cocktails progress::-webkit-progress-bar{background:#e4b8c1;border-radius:10px}
+.refined-cocktails progress::-webkit-progress-value{background:#ae153c}
+.refined-cocktails progress::-moz-progress-bar{background:#ae153c}
+.featured-offers{max-width:1080px;margin:45px auto 30px;padding:0 8%}
+.offer-carousel{border-radius:12px}
+.offer-poster{min-height:300px;padding:30px 35px}
+.poster-copy h2{font-size:66px}
+.poster-dish{height:86%;top:7%;right:2%}
+.offer-pagination{margin:12px 0}
+.refined-nights{padding:25px 0 30px;margin:20px 3% 0;border-radius:26px;overflow:hidden;min-height:360px}
+.night-heading{display:flex;align-items:center;gap:24px;padding:0 35px 15px}
+.night-heading .eyebrow{color:#ffca25;margin:0;font-size:9px;flex-shrink:0}
+.night-heading h2{font-family:var(--font-body);font-weight:900;font-size:clamp(25px,3vw,48px);line-height:1;margin:0 0 0 auto;letter-spacing:-1px}
+.night-pause{border:1px solid #ffffff66;border-radius:50%;background:transparent;color:white;width:24px;height:24px;font-size:9px;flex-shrink:0}
+.night-window{overflow:hidden;padding:10px 0 24px}
+.night-loop{display:flex;width:max-content;animation:night-conveyor 42s linear infinite;align-items:flex-start}
+.night-group{display:flex;gap:20px;padding-right:20px;align-items:flex-start}
+.night-group article{width:clamp(190px,20vw,300px);flex-shrink:0;transform:rotate(var(--night-tilt));transition:transform .3s}
+.night-group article>button{display:block;width:100%;padding:0;border:0;background:#fff8e9;color:#9b1234;border-radius:9px;overflow:hidden;text-align:left}
+.night-group .night-image{height:clamp(145px,14vw,210px);position:relative}
+.night-image{overflow:hidden}
+.night-image .bar-photo{bottom:auto;top:0;height:auto;aspect-ratio:3/4;transform:none}
+.cocktail-title h2>span{display:inline-block;animation:cocktail-word-in .35s ease both}
+@keyframes cocktail-word-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.poster-badge{position:absolute;top:24px;right:25px;z-index:3;width:64px;height:64px;display:grid;place-items:center;text-align:center;border:1px dashed #fff8b4;border-radius:50%;font-size:9px;font-weight:700;text-transform:uppercase;color:#ffe147;transform:rotate(12deg);line-height:1.2}
+.offer-poster::after{content:'';position:absolute;width:13px;height:110px;background:#ffcb26;bottom:-30px;right:22px;transform:rotate(25deg);box-shadow:8px 0 0 #ffe681,14px 0 0 #9f1130}
+.offer-pagination .offer-play{height:25px;width:25px;background:transparent;color:#a81732;border:1px solid #d7a3ae;font-size:8px}
+.offer-pagination button[aria-label="Previous dining experience"],.offer-pagination button[aria-label="Next dining experience"]{height:27px;width:27px;color:var(--crimson);background:transparent;margin:0 12px}
+.night-group .night-image>span{position:absolute;bottom:7px;top:auto;left:8px;background:#ffd026;color:#6e1921;padding:2px 8px;font-size:8px;line-height:1.4;text-transform:uppercase;border-radius:4px;font-weight:800}
+.night-group h3{padding:10px 11px;margin:0;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-display);text-transform:uppercase;font-size:20px;font-weight:400;line-height:1.1}
+.night-group h3 b{font-family:var(--font-body);font-weight:400;font-size:15px;background:transparent;color:#a81732;display:grid;place-items:center;border:1px solid #be7485;border-radius:50%;width:23px;height:23px;flex-shrink:0}
+.night-group .night-open{transform:translateY(-9px) rotate(0);z-index:2}
+.night-group .night-open h3 b{background:#a81732;color:white}
+.night-group .night-description{background:#fff8e9;color:#6e503d;font-size:11px;padding:14px;border-radius:0 0 9px 9px;margin-top:-5px}
+.night-description>div{display:flex;gap:12px;align-items:center}
+.night-description>div small{font-size:8px;text-transform:uppercase;color:#af8c77}
+.night-description>div strong{font-size:9px;color:#9b1234;text-transform:uppercase}
+.refined-nights[data-paused="true"] .night-loop,.refined-nights:focus-within .night-loop{animation-play-state:paused}
+@media(hover:hover){.refined-nights:hover .night-loop{animation-play-state:paused}.night-group article:hover{transform:translateY(-9px) rotate(0)}}
+@keyframes night-conveyor{to{transform:translateX(-50%)}}
+.refined-stations{padding:35px 0 55px;overflow:hidden;background:white}
+.station-marquee{overflow:visible;white-space:nowrap;height:95px;position:relative;z-index:0;color:transparent;-webkit-text-stroke:1px #a81732;font-family:var(--font-display);font-size:100px;font-style:italic;text-transform:uppercase;line-height:1;letter-spacing:-2px}
+.station-marquee>div{display:flex;width:max-content;animation:station-type 32s linear infinite}
+.station-marquee span{flex-shrink:0;padding-right:20px}
+.station-marquee b{color:#a81732;-webkit-text-stroke:0;font-weight:400;background:linear-gradient(90deg,#f2a514,#a81732 70%);background-clip:text;-webkit-text-fill-color:transparent}
+@keyframes station-type{to{transform:translateX(-50%)}}
+.refined-stations .comparison{height:clamp(430px,39vw,660px);max-width:none;width:90%;margin:-25px auto 0;border-radius:25px;z-index:1;background:#301d13;box-shadow:0 22px 40px #3b1e1726}
+.station-base,.station-fire,.station-shade{position:absolute;inset:0}
+.station-fire{clip-path:inset(0 calc(100% - var(--wipe,50%)) 0 0)}
+.comparison .station-base video,.comparison .station-fire video{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
+.station-shade{background:linear-gradient(#140b0955,transparent 45%,#140b0955);pointer-events:none}
+.station-intro{position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:5;text-align:center;color:white;width:45%}
+.station-intro h2{font-family:var(--font-body);font-weight:800;font-size:clamp(25px,2.6vw,43px);line-height:1.05;margin:0 0 8px;letter-spacing:-1px}
+.station-intro h2 span{color:#ffcc00}
+.station-intro p{font-size:12px;margin:0 0 16px}
+.station-intro .button{font-size:11px;box-shadow:0 8px 25px #eab90050}
+.station-seat{position:absolute;top:30px;right:25px;z-index:5;width:200px;background:#1d1613b0;backdrop-filter:blur(8px);border:1px solid #ffffff25;border-radius:16px;padding:15px;color:white;text-align:center}
+.station-seat>small{display:block;color:#ffcc00;font-size:8px;text-transform:uppercase;letter-spacing:1px}
+.station-seat strong{font-size:16px;display:block;margin:3px 0 10px}
+.station-seat a{display:block;border-radius:30px;background:white;color:#2d1d15;padding:10px 6px;font-size:9px;font-weight:700;text-transform:uppercase}
+.station-label{position:absolute;bottom:30px;z-index:2;text-align:left;color:white;display:flex;flex-direction:column;pointer-events:none}
+.station-label-fire{left:3%;color:#ffc500}
+.station-label-steam{right:3%;text-align:right}
+.station-label>small{font-size:10px;letter-spacing:3px;color:#ffd326}
+.station-label strong{font-family:var(--font-display);font-style:italic;text-transform:uppercase;font-size:clamp(65px,8vw,125px);font-weight:400;line-height:.95;text-shadow:0 0 15px #fff7}
+.station-label>span{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:5px}
+.refined-stations .comparison-handle{left:var(--wipe,50%);z-index:4;background:#fff;width:1px}
+.refined-stations .comparison-handle>span{width:54px;height:54px;font-size:14px;color:#311c18}
+.refined-stations .comparison input{z-index:3;touch-action:pan-y}
+.station-pause{position:absolute;right:15px;bottom:12px;background:#20130b80;color:white;border:1px solid #ffffff60;border-radius:50%;width:23px;height:23px;font-size:9px;z-index:5}
+.station-marquee-bottom{margin-top:-12px;font-size:83px;height:90px}
+@media(max-width:700px){
+ .refined-cocktails{height:360svh}
+ .refined-cocktails .reel-sticky{padding-top:85px;min-height:620px}
+ .elastic-ribbon{height:48px;width:300%;margin-left:-100%}
+ .cocktail-title{margin:12px 6% 0}
+ .cocktail-title p{font-size:8px;letter-spacing:1px}
+ .cocktail-title h2{font-size:38px;letter-spacing:-1px}
+ .refined-cocktails .drink-track{padding:80px 9vw 65px;margin-top:0;gap:26px}
+ .refined-cocktails .drink-track article{width:64vw;height:340px;max-width:300px}
+ .refined-cocktails .drink-track article>span{font-size:47px;top:-28px}
+ .refined-cocktails .drink-track h3{font-size:30px;left:15px;bottom:20px}
+ .refined-cocktails .reel-progress{bottom:45px;background:transparent;font-size:8px}
+ .featured-offers{padding:0 7%;margin:25px auto}
+ .offer-poster{min-height:520px;padding:25px 20px}
+ .poster-copy h2{font-size:55px}
+ .poster-copy h2 span{font-size:33px}
+ .poster-dish{width:86%;height:auto;top:auto;right:7%;bottom:25px}
+ .refined-nights{margin:20px 5% 0;padding:27px 0 60px;border-radius:23px;min-height:430px}
+ .night-heading{display:block;padding:0 22px 20px;position:relative}
+ .night-heading .eyebrow{font-size:8px;margin-bottom:9px}
+ .night-heading h2{font-size:26px;line-height:1;letter-spacing:-.5px;margin:0;max-width:90%}
+ .night-pause{position:absolute;right:12px;top:0}
+ .night-group{gap:14px;padding-right:14px}
+ .night-group article{width:61vw;max-width:270px}
+ .night-group .night-image{height:195px}
+ .night-group h3{font-size:20px}
+ .refined-stations{padding:25px 0 35px}
+ .station-marquee{font-size:61px;height:67px}
+ .refined-stations .comparison{height:490px;width:90%;margin-top:-13px;border-radius:18px}
+ .station-intro{top:auto;bottom:20px;width:100%;padding:0 10px}
+ .station-intro h2,.station-intro p{display:none}
+ .station-intro .button{font-size:9px;padding:12px 18px}
+ .station-seat{display:none}
+ .station-label{bottom:85px}
+ .station-label strong{font-size:54px}
+ .station-label>small{font-size:8px}
+ .station-label>span{font-size:6px;letter-spacing:.4px}
+ .refined-stations .comparison-handle>span{width:40px;height:40px;font-size:11px}
+ .station-marquee-bottom{font-size:55px;height:65px;margin-top:-3px}
+}
+@media(prefers-reduced-motion:reduce){
+ .cocktail-title h2>span{animation:none}
+ .night-loop,.station-marquee>div{animation:none}
+ .night-window{overflow-x:auto}
+ .night-loop>.night-group:nth-child(2){display:none}
+ .night-group article{transition:none;transform:none}
+ .refined-cocktails{height:auto}
+ .refined-cocktails .reel-sticky{height:auto;min-height:680px}
+ .refined-cocktails .drink-track{width:100%;overflow-x:auto;transform:none!important;padding-bottom:75px}
+}

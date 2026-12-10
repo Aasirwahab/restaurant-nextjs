@@ -12,16 +12,16 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 | 20 seconds: kitchen and feasts | Media panel and four horizontally scrollable mobile feast cards |
 | 25–30 seconds: menu book | Closed cover, open spread, chapter controls, turn transition, and readable single-page phone layout |
 | 35 seconds: reservation | Responsive booking preview with date, time, zone, guest count, contact fields, and planned order summary |
-| 40 seconds: cocktails | Sticky horizontal desktop reel driven by scroll; native horizontal scrolling on phones and with reduced motion |
-| 45–50 seconds: offers and bar nights | Offer section and expanding event cards with touch/keyboard controls |
-| 55 seconds: fire and steam | Range-input image comparison with pointer and keyboard support |
+| 40 seconds: cocktails | Desktop and mobile scroll-driven reel, eased translation and velocity tilt, eight distinct editorial images, orange numbers, changing headline, curved SVG ribbon with moving text and pointer deflection; native rail with reduced motion |
+| 45–50 seconds: offers and bar nights | Automatically rotating landscape/portrait dining posters with dots, arrows and pause control; compact continuously looping night cards, day pills and white caption bars; hover/tap details pause the loop |
+| 55 seconds: fire and steam | Two lazy, muted reference-derived video loops, self-sweeping divider that yields to pointer/keyboard input, station captions, central booking CTA, venue link, moving outline text above and below |
 
 ## Known differences
 
 - The preloader wordmark is a lightweight SVG reconstruction; the original logo artwork was not supplied separately. The opening follows the video's timing and sequence, but is not a pixel-identical export of its artwork. It adds Skip/Escape controls and bypasses the intro for reduced motion and new direct deep-link visits. Hard homepage reloads replay from the top even with a URL fragment or restored scroll position. Its minimum 1.5-second brand animation plus the reveal sequence adds visual waiting time; measure production LCP with this intentional tradeoff in mind.
 
 - Original transparent food plates, standalone venue photography, cocktail portraits, and three kitchen films were not included. Current photographs are temporary stand-ins and may depict different dishes. Exact visual matching needs those originals or newly commissioned/generated assets.
-- Menu pages turn through explicit controls; continuous scroll-driven sheets, paper bending, ingredient sprites, reactive ribbon motion, event auto-marquee, and 3D seating are not implemented.
+- Menu pages use a two-sided leaf around the spine, with pointer drag, snap-back, click, chapter and keyboard controls. A physical curved-paper mesh and 3D seating are not implemented. The bar scenes now include a curved reactive ribbon and a seamless event conveyor.
 - Events and prices are concept content; no fabricated live hours, real-time seat availability, ratings, discounts, or confirmed event dates are shown.
 - The booking provider is not connected. No reservation is sent, and no personal information is persisted by the preview.
 - Core Web Vitals and Lighthouse scores are targets until measured against a production deployment with final assets.
@@ -33,3 +33,5 @@ Reload regression: an initial reproduction restored scroll and skipped to ready.
 The 7-second expanded-dish scene was re-reviewed for ingredient placement. The updated view uses photographic sprites, a red ring for red oil wontons, an enlarged matching dish, flavour bars, and shared order state. Browser checks confirmed five ingredient photos fit in a 390 × 844 viewport and two wonton portions add ₹950 to the table ticket. Generated asset provenance is recorded in `docs/generated-assets/ASSET-GENERATION.md`.
 
 Production build, ESLint, and TypeScript checks. Browser checks cover hero navigation, planned order totals/transfer, chapter opening, event expansion, comparison position, and mobile horizontal overflow.
+
+Bar fidelity pass: reviewed the late video scenes at 43, 48, 53 and 57 seconds, then compared desktop and mobile captures. Distinct sprite images replace the repeated cocktail placeholder. Night portraits retain their original aspect ratio inside landscape crops. Stable video crops avoid the demonstration's scrolling UI. The clips are intentionally reference-derived and low resolution; generated bar portraits approximate the composition rather than reproduce the original actors. Generated/source media paths and exact clip provenance are recorded in `docs/generated-assets/ASSET-GENERATION.md`.
