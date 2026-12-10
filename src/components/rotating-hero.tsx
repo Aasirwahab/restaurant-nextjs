@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import Image from 'next/image';
-import { money, photo } from '@/content/site';
+import { money, photo, type Dish } from '@/content/site';
 import { useMenu } from './menu-context';
 import { dishDetails } from '@/content/dish-details';
 import { OpeningSequence, type OpeningPhase } from './opening-sequence';
@@ -14,8 +14,14 @@ import { useTableOrder } from './table-order';
 import { dishThemes, dishBackground } from '@/content/dish-themes';
 import { useDishTransfer } from './use-dish-transfer';
 
+/** The hero table only shows dishes that have artwork, theme and tasting notes designed for them. */
 export function RotatingHero() {
  const {dishes}=useMenu();
+ const designed=dishes.filter(d=>d.id in dishDetails&&d.id in focusProfiles&&d.id in dishThemes);
+ return designed.length?<HeroTable dishes={designed}/>:null;
+}
+
+function HeroTable({dishes}:{dishes:Dish[]}) {
  const [step,setStep] = useState(2);
  const [phase,setPhase] = useState<OpeningPhase>('loading');
  const [detail,setDetail] = useState(false);
