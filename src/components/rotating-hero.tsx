@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import Image from 'next/image';
 import { dishes, money, photo } from '@/content/site';
 import { dishDetails } from '@/content/dish-details';
@@ -25,7 +26,8 @@ export function RotatingHero() {
  const focusedImage=useRef<HTMLImageElement>(null);
  const transferDish=useDishTransfer();
  const {update}=useTableOrder();
- const start = useRef<number|null>(null);
+ const gesture=useRef<{id:number;x:number;y:number;lastX:number;time:number;dragging:boolean}|null>(null);
+ const suppressClick=useRef(0);
  const viewButton = useRef<HTMLButtonElement>(null);
  const backButton = useRef<HTMLButtonElement>(null);
  const index = ((step%dishes.length)+dishes.length)%dishes.length;
@@ -33,6 +35,39 @@ export function RotatingHero() {
  const info = dishDetails[dish.id];
  const profile = focusProfiles[dish.id];
  const angleStep = 360/dishes.length;
+
+ function resetDrag(){hero.current?.style.removeProperty('--hero-drag');if(hero.current)delete hero.current.dataset.dragging;}
+ function swipeStart(e:ReactPointerEvent<HTMLElement>){
+  if(phase!=='ready'||detail||transferring||!e.isPrimary||e.button!==0)return;
+  const target=e.target as HTMLElement;
+  if(target.closest('a,input,select,button:not(.orbit-plate)'))return;
+  gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,time:performance.now(),dragging:false};
+ }
+ function swipeMove(e:ReactPointerEvent<HTMLElement>){
+  const g=gesture.current;if(!g||g.id!==e.pointerId)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.dragging){
+   if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){gesture.current=null;return;}
+   if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.3)return;
+   g.dragging=true;e.currentTarget.setPointerCapture(e.pointerId);
+   e.currentTarget.dataset.dragging='true';
+  }
+  g.lastX=e.clientX;
+  const width=Math.min(e.currentTarget.clientWidth,700);
+  const degrees=Math.max(-angleStep,Math.min(angleStep,dx/width*angleStep*1.8));
+  e.currentTarget.style.setProperty('--hero-drag',`${degrees}deg`);
+ }
+ function swipeEnd(e:ReactPointerEvent<HTMLElement>,cancelled=false){
+  const g=gesture.current;if(!g||g.id!==e.pointerId)return;gesture.current=null;
+  if(g.dragging){
+   suppressClick.current=performance.now()+500;
+   const dx=g.lastX-g.x,elapsed=performance.now()-g.time;
+   resetDrag();
+   const threshold=Math.min(75,e.currentTarget.clientWidth*.15);
+   if(!cancelled&&(Math.abs(dx)>threshold||(Math.abs(dx)>28&&elapsed<250)))change(dx<0?1:-1);
+   if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);
+  }
+ }
 
  function change(delta: number) { setPreviousDish(dish.id);setStep(s=>s+delta); setDetail(false); setQuantity(1); setAdded(false); }
  const closeDetail=useCallback(()=>{setDetail(false);requestAnimationFrame(()=>viewButton.current?.focus({preventScroll:true}));},[]);
@@ -63,7 +98,7 @@ export function RotatingHero() {
  return <>
   {phase!=='ready'&&<OpeningSequence phase={phase} onPhase={setPhase}/>}
   <noscript><style>{`.opening-sequence{display:none!important}.rotating-hero .hero-copy{opacity:1!important;transform:none!important}.rotating-hero .orbit-plate{opacity:1!important;animation:none!important;scale:1!important}`}</style></noscript>
-  <section ref={hero} className="hero rotating-hero" data-dish={dish.id} data-in-view={inView} data-transfer={transferring?'active':'idle'} data-intro={phase} data-details={detail?'open':'closed'} style={{background:dishBackground(previousDish)}}>
+  <section ref={hero} className="hero rotating-hero" data-dish={dish.id} data-in-view={inView} data-transfer={transferring?'active':'idle'} data-intro={phase} data-details={detail?'open':'closed'} style={{background:dishBackground(previousDish)}} onPointerDown={swipeStart} onPointerMove={swipeMove} onPointerUp={e=>swipeEnd(e)} onPointerCancel={e=>swipeEnd(e,true)} onClickCapture={e=>{if(performance.now()<suppressClick.current){e.preventDefault();e.stopPropagation();}}}>
    <div className="hero-theme-surface" key={dish.id} style={{background:dishBackground(dish.id)}} aria-hidden="true"/>
    <div className="hero-copy">
     <p className="eyebrow">鑊氣 <span>Chinese kitchen by the sea</span></p>
@@ -83,17 +118,17 @@ export function RotatingHero() {
     </section>
     <div className="hero-dish-navigation" hidden={detail}>
      <div className="carousel-controls"><button aria-label="Previous dish" onClick={()=>change(-1)}>←</button><div>{dishes.map((d,i)=><button key={d.id} className={i===index?'active':''} aria-label={`Show ${d.name}`} aria-pressed={i===index} onClick={()=>change(i-index)}/>)}</div><button aria-label="Next dish" onClick={()=>change(1)}>→</button></div>
-     <p className="micro">Drag the table · Tap a dish to see what’s inside</p>
+     <p className="micro">Swipe to explore · Tap a dish to see what’s inside</p>
     </div>
    </div>
-   <div className="rotating-scene" onPointerDown={e=>{start.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId);}} onPointerUp={e=>{if(start.current!==null){const delta=e.clientX-start.current;if(Math.abs(delta)>35)change(delta>0?-1:1);start.current=null;}}} onPointerCancel={()=>{start.current=null;}}>
+   <div className="rotating-scene">
     <div className="intro-table-anchor" aria-hidden="true"/>
     <div className="linen-table">
-     <div className="dish-orbit" inert={detail} style={{transform:`rotate(${-step*angleStep}deg)`}}>
+     <div className="dish-orbit" inert={detail} style={{transform:`rotate(calc(${-step*angleStep}deg + var(--hero-drag, 0deg)))`}}>
       {dishes.map((d,i)=>{
        const angle=(i*angleStep+210)*Math.PI/180;
        const current=i===index;
-       return <button type="button" className={`orbit-plate ${current?'current-plate':''}`} key={d.id} aria-label={`View ${d.name} details`} aria-expanded={current&&detail} aria-controls="hero-dish-details" onPointerDown={e=>e.stopPropagation()} onClick={()=>selectDish(i)} style={{'--dish-delay':`${i*85}ms`,left:`${(50+34*Math.cos(angle)).toFixed(3)}%`,top:`${(50+34*Math.sin(angle)).toFixed(3)}%`,transform:`translate(-50%,-50%) rotate(calc(${step*angleStep}deg + var(--dish-upright-offset, 0deg)))`} as React.CSSProperties}>
+       return <button type="button" className={`orbit-plate ${current?'current-plate':''}`} key={d.id} aria-label={`View ${d.name} details`} aria-expanded={current&&detail} aria-controls="hero-dish-details" onClick={()=>selectDish(i)} style={{'--dish-delay':`${i*85}ms`,left:`${(50+34*Math.cos(angle)).toFixed(3)}%`,top:`${(50+34*Math.sin(angle)).toFixed(3)}%`,transform:`translate(-50%,-50%) rotate(calc(${step*angleStep}deg + var(--dish-upright-offset, 0deg) - var(--hero-drag, 0deg)))`} as React.CSSProperties}>
         <PaintedRing palette={dishThemes[d.id].ring}/>
         <span className="plate-photo"><Image src={photo(d.image)} alt="" fill sizes="(max-width:700px) 48vw, (min-width:1500px) 270px, 230px" preload={i===2} draggable={false}/></span>
        </button>;

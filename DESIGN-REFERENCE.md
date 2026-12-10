@@ -28,6 +28,8 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 
 ## Verification
 
+Hero touch navigation: horizontal gestures can start on a dish image, the linen table, or the hero copy. The orbit follows the pointer through a CSS variable, keeping plate orientation steady, then settles one dish forward/backward. Short drags snap back; gesture cancellation restores the table; swipe-generated clicks are suppressed so dragging does not open details. Vertical movement is left to page scrolling. Real touch input at 390×844 confirmed forward/reverse swipes, dish-image swiping, short-drag cancellation, detail taps and vertical scrolling with no browser errors.
+
 Mobile/desktop motion parity: the bar scenes now default to full motion on both devices, as explicitly requested. This includes the timed headline and caret, sticky scroll-driven cocktail rail, curved ribbon, night conveyor, poster rotation, outlined station text and muted station video. “Reduce animations” is an explicit in-page choice, with “Enable animations” to restore them. The station divider remains manual-only. Tests with both 390 px touch and 1440 px desktop viewports and an emulated OS reduced-motion preference confirmed the night conveyor moves by default and pauses/resumes correctly. The global reduced-motion animation reset is overridden only for the explicitly enabled bar animations.
 
 Manual divider update: the fire/steam split now starts at 50% and stays there until the user changes it. Automatic sweeping has been removed at the user's request. Range input supports manual pointer/touch and keyboard adjustment, and “Center divider” resets to 50%. Desktop and mobile checks confirmed the initial center stays still and a selected 75% position remains unchanged.

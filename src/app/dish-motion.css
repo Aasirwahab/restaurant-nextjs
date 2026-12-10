@@ -1,4 +1,8 @@
 .hero-theme-surface{position:absolute;inset:0;pointer-events:none;z-index:0;animation:dish-theme-in .65s ease both}
+.rotating-hero[data-details="closed"]{touch-action:pan-y pinch-zoom}
+.rotating-hero[data-dragging="true"] .dish-orbit,.rotating-hero[data-dragging="true"] .orbit-plate{transition:none!important}
+.rotating-hero[data-dragging="true"]{user-select:none;cursor:grabbing}
+.rotating-hero .orbit-plate img{-webkit-user-drag:none;user-select:none}
 @keyframes dish-theme-in{from{opacity:0}to{opacity:1}}
 .rotating-hero .focused-dish-image{object-fit:cover;animation:focus-plate-enter .65s cubic-bezier(.2,.65,.25,1) both,dish-revolve 90s linear infinite;animation-play-state:running,paused}
 .rotating-hero[data-in-view="true"] .focused-dish-image{animation-play-state:running,running}
