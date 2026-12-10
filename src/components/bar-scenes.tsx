@@ -14,11 +14,29 @@ function JellyRibbon(){const id=useId();const pattern=useRef<SVGTSpanElement>(nu
 }
 
 export function CocktailReel(){const section=useRef<HTMLElement>(null);const track=useRef<HTMLDivElement>(null);const [active,setActive]=useState(1);
- useEffect(()=>{const el=section.current,rail=track.current;if(!el||!rail)return;const media=matchMedia('(prefers-reduced-motion: reduce)');let frame=0,visible=false,top=0,span=1,max=0,x=0,target=0;
- function render(){frame=0;if(!el||!rail||!visible||media.matches)return;const p=Math.max(0,Math.min(1,(scrollY-top-80)/span));target=-p*max;x+=(target-x)*.13;if(Math.abs(target-x)<.15)x=target;rail.style.setProperty('--reel-x',`${x}px`);rail.style.setProperty('--reel-wobble',`${Math.max(-2,Math.min(2,(target-x)*.025))}deg`);setActive(Math.min(8,Math.floor(p*8)+1));if(Math.abs(target-x)>.15)frame=requestAnimationFrame(render);}
- function schedule(){if(!frame)frame=requestAnimationFrame(render);}
- function measure(){if(!el||!rail)return;top=el.getBoundingClientRect().top+scrollY;span=Math.max(1,el.offsetHeight-innerHeight-160);max=Math.max(0,rail.scrollWidth-innerWidth);schedule();}
- const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});io.observe(el);const resize=new ResizeObserver(measure);resize.observe(el);measure();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);media.addEventListener('change',measure);return()=>{cancelAnimationFrame(frame);io.disconnect();resize.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',measure);media.removeEventListener('change',measure);};},[]);
+ useEffect(()=>{
+  const el=section.current,rail=track.current;if(!el||!rail)return;
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0,visible=false,top=0,span=1,max=0,x=0,lastTime=0,lastActive=1,initialized=false,disposed=false;
+  function render(now:number){
+   frame=0;if(!el||!rail||!visible||media.matches){lastTime=0;return;}
+   const p=Math.max(0,Math.min(1,(scrollY-top-80)/span)),target=-p*max;
+   const dt=lastTime?Math.min(64,now-lastTime):1000/60;lastTime=now;
+   if(!initialized){x=target;initialized=true;}
+   else x+=(target-x)*(1-Math.exp(-dt/50));
+   if(Math.abs(target-x)<.1)x=target;
+   rail.style.setProperty('--reel-x',`${x.toFixed(3)}px`);
+   const nextActive=Math.min(8,Math.floor((max?-x/max:0)*8)+1);
+   if(nextActive!==lastActive){lastActive=nextActive;setActive(nextActive);}
+   if(x!==target)frame=requestAnimationFrame(render);else lastTime=0;
+  }
+  function schedule(){if(!frame&&visible&&!media.matches)frame=requestAnimationFrame(render);}
+  function measure(){if(!el||!rail||disposed)return;top=el.getBoundingClientRect().top+scrollY;span=Math.max(1,el.offsetHeight-innerHeight-160);max=Math.max(0,rail.scrollWidth-innerWidth);lastTime=0;rail.style.willChange=visible&&!media.matches?'transform':'auto';schedule();}
+  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;lastTime=0;rail.style.willChange=visible&&!media.matches?'transform':'auto';schedule();});
+  io.observe(el);const resize=new ResizeObserver(measure);resize.observe(el);measure();void document.fonts.ready.then(measure);
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure);media.addEventListener('change',measure);
+  return()=>{disposed=true;cancelAnimationFrame(frame);io.disconnect();resize.disconnect();rail.style.removeProperty('will-change');window.removeEventListener('scroll',schedule);window.removeEventListener('resize',measure);media.removeEventListener('change',measure);};
+ },[]);
  return <section className="cocktail-reel refined-cocktails" id="cocktails" ref={section}><div className="reel-sticky"><JellyRibbon/><div className="cocktail-title"><p>The cocktail bar of The Wok</p><h2><span key={active>=6?'wildly':active>=3?'much-too':'dangerously'}>{active>=6?'Wildly':active>=3?'Much too':'Dangerously'}</span><br/>delicious.</h2></div><div className="drink-track" ref={track} onScroll={e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)setActive(Math.min(8,Math.round(e.currentTarget.scrollLeft/(e.currentTarget.scrollWidth-e.currentTarget.clientWidth)*7)+1));}}>{drinks.map((name,i)=><article key={name} style={{'--tilt':`${[-2,2,-2,2,-1,2,-2,1][i]}deg`,'--lift':`${[18,45,0,35,8,35,0,25][i]}px`} as CSSProperties}><BarPhoto scene={i} label={name}/><span>{String(i+1).padStart(2,'0')}</span><h3>{name}</h3></article>)}</div><div className="reel-progress"><span>Scroll →</span><progress value={active} max={8}/><span>{String(active).padStart(2,'0')} / 08</span></div></div></section>;
 }
 

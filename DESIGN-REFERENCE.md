@@ -12,7 +12,7 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 | 20 seconds: kitchen and feasts | Media panel and four horizontally scrollable mobile feast cards |
 | 25–30 seconds: menu book | Closed cover, open spread, chapter controls, turn transition, and readable single-page phone layout |
 | 35 seconds: reservation | Responsive booking preview with date, time, zone, guest count, contact fields, and planned order summary |
-| 40 seconds: cocktails | Desktop and mobile scroll-driven reel, eased translation and velocity tilt, eight distinct editorial images, orange numbers, changing headline, curved SVG ribbon with moving text and pointer deflection; native rail with reduced motion |
+| 40 seconds: cocktails | Desktop and mobile scroll-driven reel, time-based smoothing and fixed card angles, eight distinct editorial images, orange numbers, changing headline, curved SVG ribbon with moving text and pointer deflection; native rail with reduced motion |
 | 45–50 seconds: offers and bar nights | Automatically rotating landscape/portrait dining posters with dots, arrows and pause control; compact continuously looping night cards, day pills and white caption bars; hover/tap details pause the loop |
 | 55 seconds: fire and steam | Two lazy, muted reference-derived video loops, self-sweeping divider that yields to pointer/keyboard input, station captions, central booking CTA, venue link, moving outline text above and below |
 
@@ -27,6 +27,8 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 - Core Web Vitals and Lighthouse scores are targets until measured against a production deployment with final assets.
 
 ## Verification
+
+Cocktail shake regression: removed the scroll-driven ±2° wobble while retaining the designed card angles. The reel uses 50 ms time-based smoothing and updates active-card state only when its index changes. Forward/reverse scroll checks at 1440 px and 390 px measured no rotation changes and no residual drift between sampled frames 11 and 35 after stopping. Reduced motion retains the native horizontal rail.
 
 Reload regression: an initial reproduction restored scroll and skipped to ready. The fixed version was checked after scrolling and after navigating to `#kitchen`: it starts at scroll 0 with a visible loading stage, completes the full entrance, and restores automatic scroll handling afterward. Header clearance was checked across all eight dishes at 1600×900, 1366×768, 390×844, and 320×700. The mobile menu links and Escape close behavior, marquee movement and pause, and absence of horizontal overflow were checked. On shorter screens, content remains scrollable.
 
