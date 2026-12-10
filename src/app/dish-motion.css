@@ -77,3 +77,34 @@ html[data-dish-transfer="active"] #table{pointer-events:none}
  .reference-kitchen .kitchen h2{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){.craving-photo{transition:none}}
+.book-instructions{text-align:center;color:#8a7462;font-size:11px;margin:0 auto 15px;max-width:90%}
+.book-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.menu-book{touch-action:pan-y pinch-zoom;outline-offset:8px}
+.menu-book:focus-visible{outline:3px solid var(--yellow)}
+.menu-book:not(.closed-book) .book-page{cursor:pointer}
+.menu-book[data-direction="previous"].turning{transform:rotateY(12deg)}
+.book-controls>div{overflow-x:auto;scrollbar-width:thin}
+@media(max-width:700px){
+ .menu-book:not(.closed-book){display:flex;min-height:340px}
+ .menu-book .book-page{width:50%;min-height:340px;padding:17px 12px 30px}
+ .menu-book .book-photo{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#37251c}
+ .menu-book .book-photo>div{position:absolute;inset:0;height:100%;margin:0}
+ .menu-book .book-photo img{filter:brightness(.5)}
+ .menu-book .book-photo>span,.menu-book .book-photo>h3,.menu-book .book-photo>p,.menu-book .book-photo>small{position:relative;z-index:1;color:#fff3d9}
+ .menu-book .book-photo>span{font-size:24px}
+ .menu-book .book-photo h3{font-size:24px;margin:5px 0 10px}
+ .menu-book .book-photo p{font-size:9px;line-height:1.5}
+ .menu-book .book-photo>small{position:absolute;bottom:10px;right:12px;font-size:8px}
+ .menu-book .book-list h3{font-size:23px;margin:8px 0 12px}
+ .menu-book .book-list .eyebrow{font-size:7px;letter-spacing:1px;margin-bottom:8px}
+ .menu-book .book-note,.menu-book .book-list article p{font-size:8px;line-height:1.5}
+ .menu-book .book-list article{margin-top:14px}
+ .menu-book .book-list h4{font-size:12px}
+ .menu-book .book-list article strong{font-size:9px}
+ .menu-book .book-dietary,.menu-book .book-list>a{font-size:8px}
+ .menu-book .book-list>small{font-size:8px;bottom:10px;right:12px}
+ .book-instructions{font-size:9px}
+ .book-controls>div{flex-wrap:nowrap;justify-content:flex-start}
+ .book-controls>div button{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){.menu-book{transition:none}}
