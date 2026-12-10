@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+*-preview.png
+video-review.png
+public/reference/
+.vercel/
+.playwright-mcp/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+Thumbs.db
