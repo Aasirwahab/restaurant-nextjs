@@ -1,10 +1,19 @@
 .bar-photo{position:absolute;inset:0;background-image:url('/images/bar/editorial-atlas.webp');background-size:400% 200%;background-repeat:no-repeat}
+html[data-motion="reduced"] .night-loop,html[data-motion="reduced"] .station-marquee>div,html[data-motion="reduced"] .cocktail-type-cursor{animation:none!important}
+html[data-motion="reduced"] .refined-cocktails{height:auto}
+html[data-motion="reduced"] .refined-cocktails .reel-sticky{position:relative;height:auto;min-height:680px}
+html[data-motion="reduced"] .refined-cocktails .drink-track{width:100%;overflow-x:auto;transform:none!important}
+html[data-motion="reduced"] .night-window{overflow-x:auto;scrollbar-width:none}
+html[data-motion="reduced"] .night-loop>.night-group:nth-child(2){display:none}
 .motion-preference{position:absolute;right:0;top:0;border:1px solid #ba7a8a;background:#fff4e1;color:#a81732;border-radius:20px;padding:7px 12px;font-size:10px;z-index:5}
-html[data-motion="full"] .refined-nights .night-loop{animation:night-conveyor 42s linear infinite}
+html[data-motion="full"] .refined-nights .night-loop{animation:night-conveyor 42s linear infinite!important}
 html[data-motion="full"] .night-window{overflow:hidden}
 html[data-motion="full"] .night-loop>.night-group:nth-child(2){display:flex}
 html[data-motion="full"] .refined-nights[data-paused="true"] .night-loop{animation-play-state:paused}
-html[data-motion="full"] .station-marquee>div{animation:station-type 32s linear infinite}
+html[data-motion="full"] .station-marquee>div{animation:station-type 32s linear infinite!important}
+html[data-motion="full"] .cocktail-type-cursor{animation:cocktail-caret .85s step-end infinite!important}
+@media(hover:hover){html[data-motion="full"] .refined-nights:hover .night-loop{animation-play-state:paused!important}}
+html[data-motion="full"] .refined-nights:has(.night-group :focus-visible) .night-loop{animation-play-state:paused!important}
 html[data-motion="full"] .refined-cocktails{height:320svh}
 html[data-motion="full"] .refined-cocktails .reel-sticky{position:sticky;height:100svh}
 html[data-motion="full"] .refined-cocktails .drink-track{width:max-content;overflow:visible;transform:translate3d(var(--reel-x,0px),0,0)!important}
