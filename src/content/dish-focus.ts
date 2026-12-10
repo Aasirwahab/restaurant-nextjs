@@ -9,7 +9,7 @@ const scallion={key:'scallion',label:'Scallion',note:'Fresh finish'} as const;
 const ginger={key:'ginger',label:'Ginger',note:'Freshly sliced'} as const;
 export const focusProfiles:Record<string,FocusProfile>={
  wontons:{lead:'Red oil',accent:'Wontons',flavour:'Fiery, tangy, nutty',levels:[4,4,1,4,1],ingredients:[chilli,garlic,{key:'peanuts',label:'Peanuts',note:'Roasted crunch'},sesame,scallion]},
- prawns:{lead:'Kung pao',accent:'Prawns',flavour:'Bold, smoky, numbing',levels:[4,5,2,3,5],ingredients:[{key:'prawns',label:'Tiger prawns',note:'Tender & juicy'},chilli,{key:'cashews',label:'Cashews',note:'Roasted crunch'},{key:'pepper',label:'Sichuan pepper',note:'A little tingle'},scallion]},
+ prawns:{lead:'Kung pao',accent:'Prawns',flavour:'Bold, smoky, numbing',levels:[4,5,2,3,5],ingredients:[{key:'prawns',label:'Tiger prawns',note:'Tender & juicy'},chilli,{key:'cashews',label:'Cashews',note:'Roasted crunch'},{key:'pepper',label:'Sichuan pepper',note:'A little tingle'},scallion,garlic]},
  bao:{lead:'Truffle',accent:'Xiao long bao',flavour:'Delicate, earthy, savoury',levels:[1,5,1,2,0],ingredients:[{key:'truffle',label:'Black truffle',note:'Earthy aroma'},ginger,scallion]},
  duck:{lead:'Cantonese',accent:'Roast duck',flavour:'Rich, fragrant, lacquered',levels:[1,5,3,2,3],ingredients:[scallion,ginger,{key:'pepper',label:'Sichuan pepper',note:'Warm spice'},garlic]},
  rice:{lead:'XO prawn',accent:'Fried rice',flavour:'Smoky, savoury, golden',levels:[2,5,1,1,5],ingredients:[{key:'rice',label:'Jasmine rice',note:'Fragrant grains'},{key:'prawns',label:'Prawns',note:'Tender & juicy'},scallion,garlic]},

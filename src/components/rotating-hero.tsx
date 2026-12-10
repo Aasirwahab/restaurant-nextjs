@@ -9,6 +9,8 @@ import { PaintedRing } from './painted-ring';
 import { focusProfiles } from '@/content/dish-focus';
 import { IngredientCutout } from './ingredient-cutout';
 import { useTableOrder } from './table-order';
+import { dishThemes, dishBackground } from '@/content/dish-themes';
+import { useDishTransfer } from './use-dish-transfer';
 
 export function RotatingHero() {
  const [step,setStep] = useState(2);
@@ -16,6 +18,12 @@ export function RotatingHero() {
  const [detail,setDetail] = useState(false);
  const [quantity,setQuantity] = useState(1);
  const [added,setAdded] = useState(false);
+ const [previousDish,setPreviousDish]=useState('bao');
+ const [transferring,setTransferring]=useState(false);
+ const [inView,setInView]=useState(true);
+ const hero=useRef<HTMLElement>(null);
+ const focusedImage=useRef<HTMLImageElement>(null);
+ const transferDish=useDishTransfer();
  const {update}=useTableOrder();
  const start = useRef<number|null>(null);
  const viewButton = useRef<HTMLButtonElement>(null);
@@ -26,12 +34,22 @@ export function RotatingHero() {
  const profile = focusProfiles[dish.id];
  const angleStep = 360/dishes.length;
 
- function change(delta: number) { setStep(s=>s+delta); setDetail(false); setQuantity(1); setAdded(false); }
+ function change(delta: number) { setPreviousDish(dish.id);setStep(s=>s+delta); setDetail(false); setQuantity(1); setAdded(false); }
  const closeDetail=useCallback(()=>{setDetail(false);requestAnimationFrame(()=>viewButton.current?.focus({preventScroll:true}));},[]);
  function selectDish(i: number) {
   if (i===index) setDetail(open=>!open);
-  else { setStep(step+i-index); setDetail(true); setQuantity(1); setAdded(false); }
+  else { setPreviousDish(dish.id);setStep(step+i-index); setDetail(true); setQuantity(1); setAdded(false); }
  }
+ function addDish(){
+  if(transferring)return;
+  setTransferring(true);
+  void transferDish(focusedImage.current,dish.id,()=>{update(dish.id,quantity);setAdded(true);setDetail(false);}).finally(()=>setTransferring(false));
+ }
+ useEffect(()=>{
+  const element=hero.current;if(!element)return;
+  const observer=new IntersectionObserver(entries=>setInView(entries[0].isIntersecting),{threshold:0});
+  observer.observe(element);return()=>observer.disconnect();
+ },[]);
  useEffect(()=>{
   if (!detail) return;
   backButton.current?.focus({preventScroll:true});
@@ -45,7 +63,8 @@ export function RotatingHero() {
  return <>
   {phase!=='ready'&&<OpeningSequence phase={phase} onPhase={setPhase}/>}
   <noscript><style>{`.opening-sequence{display:none!important}.rotating-hero .hero-copy{opacity:1!important;transform:none!important}.rotating-hero .orbit-plate{opacity:1!important;animation:none!important;scale:1!important}`}</style></noscript>
-  <section className="hero rotating-hero" data-intro={phase} data-details={detail?'open':'closed'}>
+  <section ref={hero} className="hero rotating-hero" data-dish={dish.id} data-in-view={inView} data-transfer={transferring?'active':'idle'} data-intro={phase} data-details={detail?'open':'closed'} style={{background:dishBackground(previousDish)}}>
+   <div className="hero-theme-surface" key={dish.id} style={{background:dishBackground(dish.id)}} aria-hidden="true"/>
    <div className="hero-copy">
     <p className="eyebrow">鑊氣 <span>Chinese kitchen by the sea</span></p>
     <div className="dish-index">{String(index+1).padStart(2,'0')} / {String(dishes.length).padStart(2,'0')}<span>{dish.tag}</span></div>
@@ -58,12 +77,12 @@ export function RotatingHero() {
      <p className="flavour-summary">{profile.flavour}</p>
      <div className="flavour-meters">{['Heat','Umami','Sweet','Tang','Smoke'].map((label,i)=><div className="flavour-meter" key={label}><span>{label}</span><div role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={5} aria-valuenow={profile.levels[i]}>{Array.from({length:5},(_,n)=><i key={n} className={n<profile.levels[i]?'filled':''}/>)}</div></div>)}</div>
      <p className="focus-ingredient-summary">{profile.ingredients.map(ingredient=>ingredient.label).join(' · ')}</p>
-     <div className="dish-add-actions"><div className="dish-quantity"><button aria-label="Decrease dish quantity" disabled={quantity===1} onClick={()=>{setQuantity(q=>q-1);setAdded(false);}}>−</button><output aria-label="Dish quantity">{quantity}</output><button aria-label="Increase dish quantity" disabled={quantity===20} onClick={()=>{setQuantity(q=>q+1);setAdded(false);}}>+</button></div><button className="button cream" onClick={()=>{update(dish.id,quantity);setAdded(true);}}>{added?'Added to your table ✓':'Add to your table +'} </button></div>
+     <div className="dish-add-actions"><div className="dish-quantity"><button aria-label="Decrease dish quantity" disabled={quantity===1} onClick={()=>{setQuantity(q=>q-1);setAdded(false);}}>−</button><output aria-label="Dish quantity">{quantity}</output><button aria-label="Increase dish quantity" disabled={quantity===20} onClick={()=>{setQuantity(q=>q+1);setAdded(false);}}>+</button></div><button className="button cream" disabled={transferring} onClick={addDish}>{added?'Added to your table ✓':'Add to your table +'} </button></div>
      <p className="dish-added-status" role="status">{added?`${quantity} × ${dish.name} added to your table.`:''}</p>
      <small>Please ask our team about allergens and dietary requirements.</small>
     </section>
     <div className="hero-dish-navigation" hidden={detail}>
-     <div className="carousel-controls"><button aria-label="Previous dish" onClick={()=>change(-1)}>←</button><div>{dishes.map((d,i)=><button key={d.id} className={i===index?'active':''} aria-label={`Show ${d.name}`} aria-pressed={i===index} onClick={()=>{setStep(step+i-index);setDetail(false);}}/>)}</div><button aria-label="Next dish" onClick={()=>change(1)}>→</button></div>
+     <div className="carousel-controls"><button aria-label="Previous dish" onClick={()=>change(-1)}>←</button><div>{dishes.map((d,i)=><button key={d.id} className={i===index?'active':''} aria-label={`Show ${d.name}`} aria-pressed={i===index} onClick={()=>change(i-index)}/>)}</div><button aria-label="Next dish" onClick={()=>change(1)}>→</button></div>
      <p className="micro">Drag the table · Tap a dish to see what’s inside</p>
     </div>
    </div>
@@ -75,14 +94,14 @@ export function RotatingHero() {
        const angle=(i*angleStep+210)*Math.PI/180;
        const current=i===index;
        return <button type="button" className={`orbit-plate ${current?'current-plate':''}`} key={d.id} aria-label={`View ${d.name} details`} aria-expanded={current&&detail} aria-controls="hero-dish-details" onPointerDown={e=>e.stopPropagation()} onClick={()=>selectDish(i)} style={{'--dish-delay':`${i*85}ms`,left:`${(50+34*Math.cos(angle)).toFixed(3)}%`,top:`${(50+34*Math.sin(angle)).toFixed(3)}%`,transform:`translate(-50%,-50%) rotate(calc(${step*angleStep}deg + var(--dish-upright-offset, 0deg)))`} as React.CSSProperties}>
-        <PaintedRing/>
+        <PaintedRing palette={dishThemes[d.id].ring}/>
         <span className="plate-photo"><Image src={photo(d.image)} alt="" fill sizes="(max-width:700px) 48vw, (min-width:1500px) 270px, 230px" preload={i===2} draggable={false}/></span>
        </button>;
       })}
      </div>
      <div className="center-mark"><span>鑊氣</span><p>The art of<br/>a good evening.</p></div>
     </div>
-    {detail&&<div className="dish-focus-scene"><div className="focused-dish" style={{'--ring-hue':dish.id==='wontons'?'-85deg':'0deg'} as React.CSSProperties}><PaintedRing tone={dish.id==='wontons'?'red':'green'}/><Image className="focused-dish-image" src={photo(dish.image)} alt={dish.name} fill sizes="(max-width:700px) 250px, (max-width:1100px) 330px, 450px"/><div className="focused-ingredient-cloud" data-count={profile.ingredients.length}>{profile.ingredients.map((ingredient,n)=><figure className={`focus-ingredient focus-ingredient-${n}`} key={ingredient.key} style={{'--ingredient-delay':`${n*75}ms`} as React.CSSProperties}><IngredientCutout ingredient={ingredient.key}/><figcaption><strong>{ingredient.label}</strong><span>{ingredient.note}</span></figcaption></figure>)}</div></div></div>}
+    {detail&&<div className="dish-focus-scene"><div className="focused-dish" style={{'--ring-hue':dish.id==='wontons'?'-85deg':'0deg'} as React.CSSProperties}><PaintedRing palette={dishThemes[dish.id].ring}/><Image ref={focusedImage} className="focused-dish-image" src={photo(dish.image)} alt={dish.name} fill sizes="(max-width:700px) 250px, (max-width:1100px) 330px, 450px"/><div className="focused-ingredient-cloud" data-count={profile.ingredients.length}>{profile.ingredients.map((ingredient,n)=><figure className={`focus-ingredient focus-ingredient-${n}`} key={ingredient.key} style={{'--ingredient-delay':`${n*75}ms`} as React.CSSProperties}><IngredientCutout ingredient={ingredient.key}/><figcaption><strong>{ingredient.label}</strong><span>{ingredient.note}</span></figcaption></figure>)}</div></div></div>}
    </div>
    <div className="hero-bottom"><span>Fresh folds. Fierce fire. Sea air.</span><a href="#table">Take a seat ↓</a></div>
   </section>

@@ -9,6 +9,7 @@ import './opening.css';
 import './hero-details.css';
 import './dish-focus.css';
 import './header-marquee.css';
+import './dish-motion.css';
 import { SiteHeader } from '@/components/site-header';
 import { AnnouncementMarquee } from '@/components/announcement-marquee';
 import { introReloadScript } from '@/components/intro-bootstrap';

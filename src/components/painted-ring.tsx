@@ -1,6 +1,6 @@
 /** Uneven painted strokes, rather than a CSS outline or a neon glow. */
-export function PaintedRing({tone='green'}:{tone?:'green'|'red'}) {
- const colors=tone==='red'?['#e95b37','#dc3c25','#a92e1b','#f5835a','#ca4028','#e64c28']:['#b8d66a','#a3c94b','#7eaa2b','#c0d979','#9abd45','#91b540'];
+export function PaintedRing({tone='green',palette}:{tone?:'green'|'red';palette?:readonly string[]}) {
+ const colors=palette||(tone==='red'?['#e95b37','#dc3c25','#a92e1b','#f5835a','#ca4028','#e64c28']:['#b8d66a','#a3c94b','#7eaa2b','#c0d979','#9abd45','#91b540']);
  return <svg className="dish-painted-ring" viewBox="0 0 320 320" fill="none" aria-hidden="true" focusable="false">
   <path d="M160 15C242 10 304 77 305 157C309 240 245 307 162 305C82 310 15 245 15 164C10 85 77 12 160 15Z" stroke={colors[0]} strokeWidth="15" opacity=".45"/>
   <path d="M157 19C233 14 299 78 300 157C303 235 244 301 166 300C86 305 20 244 20 166C16 88 77 21 157 19Z" stroke={colors[1]} strokeWidth="5" opacity=".85"/>

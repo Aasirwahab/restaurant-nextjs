@@ -1,0 +1,79 @@
+.hero-theme-surface{position:absolute;inset:0;pointer-events:none;z-index:0;animation:dish-theme-in .65s ease both}
+@keyframes dish-theme-in{from{opacity:0}to{opacity:1}}
+.rotating-hero .focused-dish-image{object-fit:cover;animation:focus-plate-enter .65s cubic-bezier(.2,.65,.25,1) both,dish-revolve 90s linear infinite;animation-play-state:running,paused}
+.rotating-hero[data-in-view="true"] .focused-dish-image{animation-play-state:running,running}
+.rotating-hero .current-plate .plate-photo img{animation:dish-revolve 90s linear infinite;animation-play-state:paused}
+.rotating-hero[data-in-view="true"] .current-plate .plate-photo img{animation-play-state:running}
+@keyframes dish-revolve{to{rotate:360deg}}
+.rotating-hero[data-transfer="active"] .current-plate .plate-photo{opacity:0}
+.rotating-hero[data-transfer="active"] .hero-dish-navigation{pointer-events:none}
+.rotating-hero .plate-photo{transition:transform .4s,opacity .2s}
+.flying-dish{filter:drop-shadow(0 12px 18px #39201455)}
+html[data-dish-transfer="active"] #table{pointer-events:none}
+#table{scroll-margin-top:0}
+.sharing-table{background:repeating-linear-gradient(45deg,#ab8e580a 0 1px,transparent 1px 4px),#d9bda5}
+.sharing-table .sharing-plate{width:32%;transition:left .4s,top .4s;z-index:1}
+.sharing-table[data-count="1"] .sharing-plate{width:36%}
+.sharing-table:is([data-count="6"],[data-count="7"],[data-count="8"]) .sharing-plate{width:24%}
+.sharing-plate img{object-fit:cover}
+.sharing-plate>span{min-width:28px;text-align:center;box-shadow:0 2px 7px #351a1640;font-weight:700}
+.sharing-plate.dish-landing{animation:dish-land .5s cubic-bezier(.2,.7,.2,1) both}
+.table-empty-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#81593d;text-align:center}
+.table-empty-message>span{font-size:46px;line-height:1;margin-bottom:14px;opacity:.5}
+.table-empty-message>p{font-family:var(--font-display);font-size:24px;margin:0 0 7px}
+.table-empty-message>small{font-size:10px;opacity:.7}
+@keyframes dish-land{0%{transform:translate(-50%,-50%) scale(.88)}55%{transform:translate(-50%,-50%) scale(1.07)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media(min-width:701px){
+ .rotating-hero .focused-dish{width:clamp(280px,23vw,390px);left:58%;top:52%}
+ .rotating-hero .focused-ingredient-cloud .ingredient-cutout{width:64px;height:64px}
+ .rotating-hero .focus-ingredient{width:max-content;max-width:190px;gap:9px;transform:none}
+ .rotating-hero .focus-ingredient figcaption{padding:6px 8px;transform:rotate(-2deg)}
+ .rotating-hero .focus-ingredient strong{font-size:10px}
+ .rotating-hero .focus-ingredient-0{left:calc(78% - 32px);top:calc(-21% - 32px)}
+ .rotating-hero .focus-ingredient-1{left:calc(118% - 32px);top:calc(5% - 32px)}
+ .rotating-hero .focus-ingredient-2{left:calc(130% - 32px);top:calc(43% - 32px)}
+ .rotating-hero .focus-ingredient-3{left:calc(124% - 32px);top:calc(82% - 32px)}
+ .rotating-hero .focus-ingredient-4{left:calc(98% - 32px);top:calc(115% - 32px)}
+ .rotating-hero .focus-ingredient-5{left:calc(52% - 32px);top:calc(129% - 32px)}
+}
+@media(min-width:701px) and (max-width:1100px){.rotating-hero[data-details="open"] .hero-copy{width:32%}.rotating-hero[data-details="open"] h1{font-size:52px}}
+@media(max-width:700px){
+ .rotating-hero .focused-ingredient-cloud .focus-ingredient{width:auto;max-width:none;transform:none}
+ .rotating-hero .focused-ingredient-cloud .ingredient-cutout{width:50px;height:50px}
+ .rotating-hero .focus-ingredient figcaption{white-space:nowrap;max-width:none;padding:5px 6px}
+ .rotating-hero .focus-ingredient strong{font-size:8px}
+ .focus-ingredient:nth-child(5):nth-last-child(2){grid-column:2;justify-self:center}
+ .focus-ingredient:nth-child(6){grid-column:3;justify-self:center}
+ #table{scroll-margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.hero-theme-surface,.rotating-hero .focused-dish-image,.rotating-hero .current-plate .plate-photo img,.sharing-plate.dish-landing{animation:none!important}}
+.craving-navigation{display:flex;align-items:center;gap:28px;max-width:1440px;margin:0 auto;padding:0 5% 32px;color:var(--ink);text-transform:none;letter-spacing:normal}
+.craving-title{flex:0 0 130px;color:var(--crimson)}
+.craving-title>span{font-size:18px}
+.craving-title p{font-size:9px;letter-spacing:2px;line-height:1.6;margin:0}
+.craving-title em{display:block;font-family:var(--font-display);font-size:29px;letter-spacing:0}
+.craving-rail{display:flex;gap:16px;flex:1;min-width:0}
+.craving-rail>a{position:relative;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;text-align:center;padding:8px 0;color:var(--ink)}
+.craving-photo{display:block;position:relative;width:clamp(58px,7vw,105px);aspect-ratio:1;transition:transform .25s}
+.craving-photo img{object-fit:contain;border-radius:50%}
+.craving-rail>a:hover .craving-photo,.craving-rail>a:focus-visible .craving-photo{transform:translateY(-5px) rotate(-5deg)}
+.craving-number{position:absolute;top:0;right:10%;font-size:8px;color:#a98a73;letter-spacing:1px}
+.craving-rail strong{font-family:var(--font-display);font-size:20px;font-weight:400;line-height:1.2;margin:8px 0 4px}
+.craving-rail small{font-size:8px;font-weight:400;letter-spacing:1px;text-transform:uppercase;color:#8a7462}
+.reference-table{padding-bottom:40px}
+.reference-kitchen{padding-top:0}
+.reference-kitchen .kitchen{overflow:hidden;border-radius:20px}
+@media(max-width:700px){
+ .craving-navigation{display:block;padding:20px 0 24px;margin:0 5%;overflow:hidden}
+ .craving-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+ .craving-title p{display:flex;align-items:center;gap:9px;font-size:8px}
+ .craving-title em{font-size:25px}
+ .craving-rail{overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:12px 4px 15px;scrollbar-width:thin;scrollbar-color:#d4bba6 transparent}
+ .craving-rail>a{flex:0 0 96px;scroll-snap-align:start}
+ .craving-photo{width:90px}
+ .craving-rail strong{font-size:20px}
+ .reference-table{padding-bottom:12px}
+ .reference-kitchen .kitchen{min-height:390px}
+ .reference-kitchen .kitchen h2{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){.craving-photo{transition:none}}

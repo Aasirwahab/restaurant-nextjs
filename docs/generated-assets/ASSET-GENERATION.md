@@ -32,4 +32,19 @@ A single isolated dish cutout for a premium Chinese restaurant website. Camera e
 
 ## Review notes
 
+## Additional top-down dishes
+
+Generated with the built-in image tool and encoded with Sharp, retaining transparent backgrounds:
+
+- `docs/generated-assets/kung-pao-prawns.png` → `public/images/dishes/kung-pao-prawns.webp`
+- `docs/generated-assets/xo-prawn-rice.png` → `public/images/dishes/xo-prawn-rice.webp`
+
+Prawn prompt: A single photorealistic premium Chinese restaurant dish cutout, camera exactly 90 degrees straight down. Round shallow handmade off-white speckled ceramic bowl with a thin dark brown rim, filled with authentic kung pao tiger prawns: glossy orange-red curled prawns, dark sauce, dried red chillies, roasted cashews, sliced spring onion and Sichuan peppercorns. Whole bowl round, centered, fills 90% of square image. Soft warm daylight from top-left, subtle short shadow. Transparent alpha background, no table, cloth, hands, text, chopsticks, loose ingredients outside bowl, or painted checkerboard. Only the bowl and food.
+
+Rice prompt: A single photorealistic premium Chinese restaurant dish cutout, true top-down flat lay. Round off-white ceramic bowl with a thin brown rim, filled with XO prawn fried rice: smoky golden jasmine rice grains, orange-pink prawns, golden egg, green spring onion, dark XO sauce mixed through. Bowl centered, fills 90% of image. Warm daylight from top-left, subtle short shadow, transparent alpha background. No square plate, table, cloth, hands, text, chopsticks, props, or painted checkerboard.
+
+## Interaction updates
+
+All eight hero dishes have separate background and painted-ring palettes. Visible dishes rotate slowly; reduced motion disables rotation and uses an immediate table transfer. The add action animates the selected image into the shared table, which displays only actual selections with quantity badges. Ingredient labels use a spaced desktop arc and a mobile grid. The craving navigation uses existing menu categories and prices; additional categories and real kitchen footage remain content dependencies.
+
 Generated images are visual approximations of the supplied video. The bao generation varies from the requested dumpling count; no serving-count claim is displayed in the implementation. Flavour-meter values and ingredient profiles in `src/content/dish-focus.ts` are draft concept content and need kitchen approval before launch. They do not establish allergen safety or exact recipes.
