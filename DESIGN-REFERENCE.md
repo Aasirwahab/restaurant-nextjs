@@ -4,7 +4,10 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 
 | Video scene | App implementation |
 | --- | --- |
-| 5–10 seconds: rotating dishes, desktop and phone | Six-dish CSS orbit with pointer drag, previous/next buttons, direct selectors, details, and reduced-motion support |
+| 0–4 seconds: preloader and opening reveal | Animated SVG wok wordmark, flame and embers; curved curtain contraction toward the header; staggered eight-dish table assembly; table expansion and hero copy reveal |
+| Persistent header and announcement strip | Narrower navigation pill with active yellow tab, circular booking arrow, mobile menu disclosure, and a 30px desktop / 28px mobile seamless marquee fixed at the viewport bottom |
+| 5–10 seconds: rotating dishes, desktop and phone | Eight-dish CSS orbit with pointer drag, previous/next buttons, direct selectors, details, and reduced-motion support |
+| Hero dish spacing and details | Plates use 20% of the table diameter at a 34% orbit radius, leaving a clean gap. A layered green painted SVG marks the selected dish. The details button and plate taps show preparation notes and four ingredient callouts. The phone layout centers the active dish below the controls. |
 | 15 seconds: build a table | Circular dish preview, category rows, quantities, remove/clear controls, live total, and planned order transferred to booking |
 | 20 seconds: kitchen and feasts | Media panel and four horizontally scrollable mobile feast cards |
 | 25–30 seconds: menu book | Closed cover, open spread, chapter controls, turn transition, and readable single-page phone layout |
@@ -15,6 +18,8 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 
 ## Known differences
 
+- The preloader wordmark is a lightweight SVG reconstruction; the original logo artwork was not supplied separately. The opening follows the video's timing and sequence, but is not a pixel-identical export of its artwork. It adds Skip/Escape controls and bypasses the intro for reduced motion and new direct deep-link visits. Hard homepage reloads replay from the top even with a URL fragment or restored scroll position. Its minimum 1.5-second brand animation plus the reveal sequence adds visual waiting time; measure production LCP with this intentional tradeoff in mind.
+
 - Original transparent food plates, standalone venue photography, cocktail portraits, and three kitchen films were not included. Current photographs are temporary stand-ins and may depict different dishes. Exact visual matching needs those originals or newly commissioned/generated assets.
 - Menu pages turn through explicit controls; continuous scroll-driven sheets, paper bending, ingredient sprites, reactive ribbon motion, event auto-marquee, and 3D seating are not implemented.
 - Events and prices are concept content; no fabricated live hours, real-time seat availability, ratings, discounts, or confirmed event dates are shown.
@@ -22,5 +27,9 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 - Core Web Vitals and Lighthouse scores are targets until measured against a production deployment with final assets.
 
 ## Verification
+
+Reload regression: an initial reproduction restored scroll and skipped to ready. The fixed version was checked after scrolling and after navigating to `#kitchen`: it starts at scroll 0 with a visible loading stage, completes the full entrance, and restores automatic scroll handling afterward. Header clearance was checked across all eight dishes at 1600×900, 1366×768, 390×844, and 320×700. The mobile menu links and Escape close behavior, marquee movement and pause, and absence of horizontal overflow were checked. On shorter screens, content remains scrollable.
+
+The 7-second expanded-dish scene was re-reviewed for ingredient placement. The updated view uses photographic sprites, a red ring for red oil wontons, an enlarged matching dish, flavour bars, and shared order state. Browser checks confirmed five ingredient photos fit in a 390 × 844 viewport and two wonton portions add ₹950 to the table ticket. Generated asset provenance is recorded in `docs/generated-assets/ASSET-GENERATION.md`.
 
 Production build, ESLint, and TypeScript checks. Browser checks cover hero navigation, planned order totals/transfer, chapter opening, event expansion, comparison position, and mobile horizontal overflow.

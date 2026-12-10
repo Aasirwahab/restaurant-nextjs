@@ -1,0 +1,95 @@
+:root{--marquee-height:30px}
+body{padding-bottom:var(--marquee-height)}
+.header{top:20px;left:50%;right:auto;width:min(1200px,calc(100% - 96px));min-height:64px;padding:6px 12px 6px 24px;transform:translateX(-50%);gap:24px;z-index:50;border-color:#eabf32;background:#a41931f5;box-shadow:0 10px 30px #43071830}
+.header .logo{width:90px;height:48px}
+.header .logo .brand-mark{width:88px}
+.header .desktop-navigation{display:flex;align-items:center;justify-content:center;gap:18px;margin:auto}
+.header .desktop-navigation a{font-size:11px;font-weight:800;letter-spacing:.8px;line-height:1;padding:11px 8px;border-radius:30px;color:#edc4be;transition:background-color .2s,color .2s}
+.header .desktop-navigation a:hover{color:#fff3de}
+.header .desktop-navigation a[aria-current="page"]{padding-inline:17px;background:var(--yellow);color:#381b0a;box-shadow:0 3px 12px #ffc80035}
+.header .header-booking{display:flex;flex-shrink:0;gap:13px;min-height:46px;padding:7px 8px 7px 20px;font-size:11px;letter-spacing:.9px}
+.header-booking>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--crimson);color:#fff7e5;font-size:17px;font-weight:400}
+.mobile-header-menu{display:none}
+.restaurant-marquee{position:fixed;left:0;right:0;bottom:0;height:var(--marquee-height);overflow:hidden;background:#bf1733;color:#fff3df;border-top:2px solid #f5bf32;box-shadow:0 -3px 12px #bd2b2440;z-index:40;line-height:1}
+.marquee-track{display:flex;width:max-content;height:100%;animation:restaurant-marquee 42s linear infinite;will-change:transform}
+.marquee-content{display:flex;align-items:center;flex-shrink:0;justify-content:space-around;min-width:100vw;gap:32px;padding-inline:24px;height:100%}
+.marquee-item{display:inline-flex;align-items:center;gap:32px;flex-shrink:0;white-space:nowrap}
+.marquee-item>span{font-size:9px;line-height:1;font-weight:750;letter-spacing:2.2px;text-transform:uppercase}
+.marquee-item>b{font-size:12px;font-weight:400;color:#ffd54b}
+.marquee-toggle{position:absolute;right:4px;top:1px;width:24px;height:24px;display:grid;place-items:center;border:1px solid #f4d2b955;border-radius:50%;background:#a80f2e;color:#fff5df;font-size:10px;line-height:1;cursor:pointer}
+.restaurant-marquee[data-paused="true"] .marquee-track{animation-play-state:paused}
+.rotating-hero{height:calc(100svh - var(--marquee-height));min-height:740px;max-height:none;padding-top:142px;padding-bottom:65px}
+.rotating-hero .hero-copy{width:36%;max-width:470px;padding-top:0}
+.rotating-hero .hero-copy>.eyebrow{margin-bottom:18px;font-size:10px}
+.rotating-hero .dish-index{margin-bottom:14px;font-size:9px}
+.rotating-hero h1{font-size:clamp(68px,6.7vw,106px);line-height:1.02;max-width:450px;margin-bottom:20px}
+.rotating-hero h1>span{display:block}
+.rotating-hero .description{font-size:13px;line-height:1.75;max-width:355px}
+.rotating-hero .hero-actions{margin-top:24px;gap:22px}
+.rotating-hero .hero-actions .button{padding:15px 23px;font-size:10px}
+.rotating-hero .carousel-controls{margin-top:28px;gap:16px}
+.rotating-hero .carousel-controls>button{width:38px;height:38px;flex-shrink:0}
+.rotating-hero .carousel-controls>div{gap:7px}
+.rotating-hero .carousel-controls>div button{width:21px}
+.rotating-hero .micro{margin-top:16px;font-size:8px;letter-spacing:1.7px;max-width:380px}
+.rotating-hero .hero-bottom{bottom:24px;justify-content:center}
+.rotating-hero .hero-bottom>span{display:none}
+.rotating-hero .hero-bottom>a{font-size:8px;opacity:.7;color:#875c41}
+.rotating-hero[data-details="open"] .hero-bottom{display:none}
+/* Start the failsafe from hydration as well as first paint, so slow JS cannot expire the intro early. */
+.opening-sequence[data-booted="true"]{animation:opening-boot-failsafe 6.6s step-end forwards}
+.opening-sequence:not([data-booted="true"]) .opening-brand *,.opening-sequence:not([data-booted="true"]) .opening-status{animation-play-state:paused}
+.opening-sequence:not([data-booted="true"]) .opening-brand :is(.brand-the,.brand-w,.brand-k,.brand-flame,.opening-tagline,.opening-tagline-small){animation:none;opacity:1;transform:none}
+.opening-sequence:not([data-booted="true"]) .opening-brand :is(.brand-pan,.brand-chopsticks){animation:none;stroke-dashoffset:0}
+.opening-sequence:not([data-booted="true"]) .opening-status{animation:none;opacity:1}
+@keyframes opening-boot-failsafe{to{visibility:hidden;pointer-events:none}}
+@keyframes restaurant-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(min-width:701px) and (max-height:800px){.rotating-hero{padding-top:120px;min-height:680px}.rotating-hero h1{font-size:clamp(58px,6vw,82px);margin-bottom:15px}.rotating-hero .hero-actions{margin-top:18px}.rotating-hero .carousel-controls{margin-top:22px}.rotating-hero .hero-copy>.eyebrow{margin-bottom:13px}}
+@media(max-width:1050px) and (min-width:701px){.header{width:calc(100% - 48px);padding-left:18px;gap:15px}.header .desktop-navigation{gap:9px}.header .desktop-navigation a{font-size:10px}.header .header-booking{font-size:10px;gap:8px;padding-left:15px}.rotating-hero .hero-copy{width:40%}.rotating-hero h1{font-size:76px}}
+@media(max-width:700px){
+ :root{--marquee-height:28px}
+ .header{top:14px;width:calc(100% - 32px);min-height:58px;padding:5px 10px 5px 18px;gap:0;justify-content:space-between}
+ .header .logo{width:74px;height:44px}
+ .header .logo .brand-mark{width:74px}
+ .header .desktop-navigation,.header .header-booking{display:none}
+ .mobile-header-menu{display:block;position:static}
+ .mobile-header-menu>summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;list-style:none;width:34px;height:34px;border:1px solid #e7bdb67a;border-radius:50%;cursor:pointer}
+ .mobile-header-menu>summary::-webkit-details-marker{display:none}
+ .mobile-header-menu>summary>span{width:12px;height:1px;background:#f2d4c3;transition:transform .2s}
+ .mobile-header-menu[open]>summary{gap:0}
+ .mobile-header-menu[open]>summary>span:first-child{transform:translateY(.5px) rotate(45deg)}
+ .mobile-header-menu[open]>summary>span:last-child{transform:translateY(-.5px) rotate(-45deg)}
+ .header .mobile-header-menu nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:flex;flex-direction:column;gap:0;margin:0;padding:12px 20px 18px;background:#8d122bf9;border:1px solid #dab242;border-radius:20px;box-shadow:0 12px 30px #40071138}
+ .header .mobile-header-menu nav a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid #d8949b45;font-size:12px;color:var(--cream)}
+ .header .mobile-header-menu nav a[aria-current="page"]{color:var(--yellow)}
+ .header .mobile-header-menu nav a.mobile-booking{border:0;border-radius:24px;background:var(--yellow);color:#3d1d0c;margin-top:14px;padding:14px 18px}
+ .marquee-content{gap:22px;padding-inline:20px;justify-content:flex-start}
+ .marquee-item{gap:22px}
+ .marquee-item>span{font-size:8px;letter-spacing:1.6px}
+ .marquee-item>b{font-size:10px}
+ .marquee-toggle{width:24px;height:24px;font-size:9px}
+ .rotating-hero{height:calc(100svh - var(--marquee-height));min-height:800px;padding-top:104px;padding-bottom:40px}
+ .rotating-hero .hero-copy{width:100%;max-width:340px}
+ .rotating-hero h1{font-size:52px;line-height:1.03;max-width:310px;margin-bottom:16px}
+ .rotating-hero .hero-copy>.eyebrow{font-size:8px;letter-spacing:1.8px;margin-bottom:15px}
+ .rotating-hero .dish-index{font-size:8px;letter-spacing:2px;margin-bottom:11px}
+ .rotating-hero .description{font-size:11px;line-height:1.7;max-width:300px}
+ .rotating-hero .hero-actions{margin-top:17px;gap:18px}
+ .rotating-hero .hero-actions strong{font-size:28px}
+ .rotating-hero .hero-actions .button{font-size:9px;padding:14px 20px}
+ .rotating-hero .carousel-controls{margin-top:20px;max-width:295px;gap:13px}
+ .rotating-hero .carousel-controls>button{width:31px;height:31px;font-size:12px}
+ .rotating-hero .carousel-controls>div button{width:auto}
+ .rotating-hero .micro{display:block;max-width:300px;font-size:7px;letter-spacing:1.1px;margin-top:12px}
+ .rotating-hero .linen-table{top:470px}
+ .rotating-hero .hero-bottom{bottom:18px}
+ .rotating-hero[data-details="open"]{height:auto;min-height:900px;padding-top:100px}
+ .rotating-hero[data-details="open"] h1{font-size:38px;margin-bottom:10px}
+ .rotating-hero[data-details="open"] .description{font-size:10px;line-height:1.6}
+ .rotating-hero[data-details="open"] .linen-table{top:540px}
+ .rotating-hero[data-details="open"] .focused-dish{top:419px}
+ .rotating-hero .focused-ingredient-cloud{gap:7px 3px}
+ .rotating-hero .focused-ingredient-cloud .ingredient-cutout{width:50px;height:50px}
+}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none!important}.marquee-content[aria-hidden="true"]{display:none}.restaurant-marquee{overflow-x:auto}.marquee-toggle{display:none}}
+@media(scripting:none){.marquee-track{animation:none}.marquee-toggle{display:none}}

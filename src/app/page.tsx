@@ -9,7 +9,6 @@ export const metadata = { alternates: { canonical: '/' } };
 export default function Home() {
  return <main id="main">
   <RotatingHero/>
-  <div className="ticker"><span>Hand-folded every morning</span>✦<span>Fierce fire. Honest ingredients.</span>✦<span>Dim sum & good company</span>✦<span>See you by the sea</span></div>
   <TableExperience/>
   <section className="reference-kitchen section" id="kitchen">
    <div className="kitchen"><Image src={photo('photo-1552566626-52f8b828add9')} alt="Warm restaurant interior set for an evening of dining" fill sizes="100vw"/><div><p className="eyebrow">The kitchen</p><h2>Clean flavours. Fierce fire.<br/>Honest ingredients.</h2><p>A seasoned wok. A hot flame. Ingredients that speak for themselves.</p><Link href="/menu" className="button yellow">See the menu ↗</Link></div></div>

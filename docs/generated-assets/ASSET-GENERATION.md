@@ -1,0 +1,35 @@
+# Dish-detail photography
+
+Created with the built-in image-generation tool for this implementation, then encoded as WebP with Sharp. These are generated concept images, not photographs of the restaurant's actual dishes. Original PNGs remain alongside this file; the initial ingredient-atlas draft is preserved for reference. No original restaurant/reference files were replaced.
+
+## Production assets
+
+| Path from repository root | Purpose |
+| --- | --- |
+| `public/images/dishes/red-oil-wontons.webp` | Red oil wonton plate in the orbit, menu, and expanded view |
+| `public/images/dishes/truffle-bao.webp` | Truffle soup dumpling steamer in the orbit, menu, and expanded view |
+| `public/images/ingredients/ingredient-atlas-clean.webp` | Sixteen transparent ingredient cutouts, selected through CSS sprite windows |
+
+The atlas is fetched only when its ingredient components are displayed. Main dish images use Next.js responsive image optimization. No generated image is referenced outside the repository.
+
+## Final prompt set
+
+### Ingredient atlas generation
+
+Use case: product-mockup. Asset type: a single photographic ingredient sprite atlas for a premium Chinese restaurant website. Create ONE square PNG atlas arranged in a precise 4 by 4 equal-cell grid, genuinely transparent background. Each cell contains one isolated top-down ingredient cutout centered inside its own cell with generous clear padding and NO overlap with neighboring cells. All ingredients have consistent warm daylight from top left, editorial food photography, crisp realistic texture, slight natural short shadow, no plates, no bowls, no containers, no labels, no text, no grid lines. In row-major order exactly: row 1: two fresh red chillies with green stems; one ivory garlic bulb with two peeled cloves; small pile of roasted peanuts; small mound of white sesame seeds. Row 2: two fresh scallions with white roots and green leaves; irregular fresh ginger root with two slices; three roasted cashews; scattered Sichuan peppercorns. Row 3: black truffle whole and a thin slice; crisp baby bok choy leaves; peeled fresh mango cheek with a few mango cubes; pink pomelo segments. Row 4: fresh mint sprig; peeled raw tiger prawns; a nest of plain cooked wheat noodles; a small mound of dry jasmine rice grains. Photorealistic food photography, top-down 90 degree flat lay, not illustration. Exactly 16 cells, 4 columns and 4 rows, no extraneous objects. These will be displayed individually via CSS sprite windows.
+
+### Ingredient atlas final extraction edit
+
+Background extraction only. This is a 4x4 ingredient atlas for a website. Preserve every one of the 16 ingredients, their exact positions, scale, colors, and the precise 4x4 cell layout. REMOVE ALL of the white and grey CHECKERBOARD that is currently visible behind and between the ingredients. Also remove ALL white haze and pale square backgrounds around them. Everything except the actual food must become FULLY TRANSPARENT pixels (alpha 0). Do not paint or simulate a checkerboard. The output must be a genuine clean alpha PNG of the same isolated food objects. Preserve the natural edges and food detail, no outlines, no rectangles, no labels, no added ingredients. The sheet must be transparent right up to the edge of each ingredient. No background of any kind.
+
+### Red oil wontons
+
+A single isolated dish cutout for a premium Chinese restaurant website. Camera exactly 90-degree straight down, true top-down flat lay. Shallow round handmade off-white speckled ceramic bowl with thin dark brown rim, filled with EIGHT silky pork wontons in glossy rich red Sichuan chilli oil and black vinegar, crushed roasted peanuts, white sesame seeds, and finely chopped spring onion. Wontons clearly folded square golden wrappers, appetizing authentic Sichuan red oil wontons, NOT round dumplings, NOT soup buns, NOT fried meatballs. Plate centered, fills 88% of square image, sharp high-end editorial food photography, consistent warm soft daylight from top-left, short soft shadow beneath bowl. Genuinely transparent alpha background, NO tablecloth, NO background scene, NO text, NO checkerboard pattern painted into image, NO additional loose props, no cutlery, no hands. Only the round bowl and its food.
+
+### Truffle bao
+
+A single isolated dish cutout for a premium Chinese restaurant website. Camera exactly 90-degree straight down, true top-down flat lay. A ROUND bamboo steamer seen straight down, lid off, lined with a pale cabbage leaf, with SIX beautifully pleated xiao long bao soup dumplings, each delicately topped with a small shaving of black truffle. Authentic Chinese soup buns with closed tiny pleated tops, no sauce around steamer. Steamer centered, fills 88% of square image, sharp high-end editorial food photography, warm soft daylight from top-left, short soft shadow underneath. Genuinely transparent alpha background, NO background scene, NO tablecloth, NO text, NO checkerboard pattern painted into image, NO loose props, NO cutlery, no hands. Only the round bamboo steamer and dumplings.
+
+## Review notes
+
+Generated images are visual approximations of the supplied video. The bao generation varies from the requested dumpling count; no serving-count claim is displayed in the implementation. Flavour-meter values and ingredient profiles in `src/content/dish-focus.ts` are draft concept content and need kitchen approval before launch. They do not establish allergen safety or exact recipes.

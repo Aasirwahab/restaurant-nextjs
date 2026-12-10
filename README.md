@@ -13,6 +13,14 @@ Open http://localhost:3000. Validate with `npm run lint`, `npm run typecheck`, a
 
 ## Current implementation
 
+Expanded dish views now use an enlarged plate, photographic ingredient cutouts with dark captions (beside the plate on desktop and below on phones), five flavour meters, quantity controls, and an add action connected to the shared table ticket. Red oil wonton and truffle bao cutouts replace their earlier unrelated preview images. See [generated image paths and prompts](docs/generated-assets/ASSET-GENERATION.md). Remaining dish photography and flavour profiles still need restaurant review.
+
+The hero keeps clear spacing between eight plates and highlights the active dish with a layered painted green ring. “View the dish” or a plate click opens dish-specific preparation notes, featured ingredients, and ingredient callouts around the plate. Close with the button or Escape. Ingredient text is concept content and requires restaurant confirmation before launch.
+
+The homepage opens with a vector wok wordmark, flame and ember animation, a curved curtain reveal, eight dishes assembling around a centered table, and a transition into the interactive hero. Refreshing the homepage always replays it from the top, including after scrolling or following a section link. The intro can be skipped with its button or Escape. Reduced-motion preferences and new direct deep-link visits bypass it; image failures cannot leave it blocking the page.
+
+The compact fixed header includes an active yellow navigation pill, a booking action, and a native mobile menu. A thin, seamless scrolling marquee stays at the viewport bottom across pages. Its duplicate text is hidden from assistive technology, it has a pause/play control, and it stays still for reduced motion. Announcements use concept copy without unconfirmed opening hours or discounts.
+
 Homepage, draggable rotating signature-dish table, category-filtered menu, visual table builder with quantities and a paper ticket, planned-order transfer to the booking preview, expanding dining strips, opening menu book with chapter navigation, scroll-linked desktop cocktail reel, touch-scroll mobile cocktail cards, expandable bar-night cards, and an accessible fire/steam comparison slider. Content lives in `src/content/site.ts`.
 
 The supplied [reference video](docs/reference/video/snapgram.io_d94h2r2ov6zj.mp4) was reviewed across its 60-second timeline. The implementation follows the restaurant shown inside the desktop/phone mockups, rather than reproducing the social video's outer presentation frame. See [DESIGN-REFERENCE.md](DESIGN-REFERENCE.md) for scene mapping and remaining differences.
