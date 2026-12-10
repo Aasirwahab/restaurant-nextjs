@@ -28,6 +28,8 @@ Reference: [snapgram.io_d94h2r2ov6zj.mp4](docs/reference/video/snapgram.io_d94h2
 
 ## Verification
 
+Manual divider update: the fire/steam split now starts at 50% and stays there until the user changes it. Automatic sweeping has been removed at the user's request. Range input supports manual pointer/touch and keyboard adjustment, and “Center divider” resets to 50%. Desktop and mobile checks confirmed the initial center stays still and a selected 75% position remains unchanged.
+
 Cocktail shake regression: removed the scroll-driven ±2° wobble while retaining the designed card angles. The reel uses 50 ms time-based smoothing and updates active-card state only when its index changes. Forward/reverse scroll checks at 1440 px and 390 px measured no rotation changes and no residual drift between sampled frames 11 and 35 after stopping. Reduced motion retains the native horizontal rail.
 
 Reload regression: an initial reproduction restored scroll and skipped to ready. The fixed version was checked after scrolling and after navigating to `#kitchen`: it starts at scroll 0 with a visible loading stage, completes the full entrance, and restores automatic scroll handling afterward. Header clearance was checked across all eight dishes at 1600×900, 1366×768, 390×844, and 320×700. The mobile menu links and Escape close behavior, marquee movement and pause, and absence of horizontal overflow were checked. On shorter screens, content remains scrollable.

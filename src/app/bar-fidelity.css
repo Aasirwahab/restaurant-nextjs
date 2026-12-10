@@ -107,6 +107,7 @@ html[data-motion="full"] .refined-nights[data-paused="true"] .night-loop{animati
 .refined-stations .comparison-handle>span{width:54px;height:54px;font-size:14px;color:#311c18}
 .refined-stations .comparison input{z-index:3;touch-action:pan-y}
 .station-pause{position:absolute;right:15px;bottom:12px;background:#20130b80;color:white;border:1px solid #ffffff60;border-radius:50%;width:23px;height:23px;font-size:9px;z-index:5}
+.station-reset{position:absolute;right:15px;bottom:12px;background:#20130b99;color:white;border:1px solid #ffffff60;border-radius:20px;padding:6px 10px;font-size:9px;z-index:5}
 .station-marquee-bottom{margin-top:-12px;font-size:83px;height:90px}
 @media(max-width:700px){
  .refined-cocktails{height:360svh}
