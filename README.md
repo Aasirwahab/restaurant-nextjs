@@ -11,7 +11,7 @@ npm run db:setup             # creates tables and loads demo data (empty databas
 npm run dev
 ```
 
-Staff admin is at `/admin` (Clerk login). Set the Clerk keys and `OWNER_EMAILS` in `.env.local`; those emails become owners on first sign-in. Owners edit the menu and give other accounts the staff or owner role at `/admin/staff`; staff can mark dishes sold out.
+Staff admin is at `/admin` (Clerk login). Set the Clerk keys and `OWNER_EMAILS` in `.env.local`; those emails become owners on first sign-in. Owners edit the menu, invite team members by email and set their roles at `/admin/staff`; staff can mark dishes sold out. Sign-up is invite-only (set this on each Clerk instance).
 
 The menu is read from Postgres (`src/lib/menu.ts`) and cached for 5 minutes. Schema: `db/migrations/`. Demo data: `db/seed.sql`. Prices are stored in fils (AED × 100).
 

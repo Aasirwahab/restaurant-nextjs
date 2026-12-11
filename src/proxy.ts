@@ -8,4 +8,4 @@ export default clerkMiddleware(async (auth, request) => {
 });
 
 // Only staff areas run through Clerk; the public site stays static.
-export const config = { matcher: ['/admin/:path*', '/sign-in/:path*'] };
+export const config = { matcher: ['/admin/:path*', '/sign-in/:path*', '/sign-up/:path*'] };
