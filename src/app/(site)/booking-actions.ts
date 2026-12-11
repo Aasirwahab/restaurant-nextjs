@@ -1,8 +1,10 @@
 'use server';
 import { createHash } from 'node:crypto';
 import { headers } from 'next/headers';
+import { after } from 'next/server';
 import { MAX_PARTY, MAX_PENDING_PER_VISITOR, MAX_UPCOMING_PER_PHONE, isBookableDate, type TableOption } from '@/lib/booking-rules';
-import { createBooking, daySlots, freeTimes, recentPendingFromClient, tableOptions, upcomingCount } from '@/lib/bookings';
+import { emailStaff } from '@/lib/notify';
+import { cancelGuestBooking, createBooking, daySlots, findGuestBooking, type GuestBooking, freeTimes, recentPendingFromClient, tableOptions, upcomingCount } from '@/lib/bookings';
 
 // Public: anyone can call these, so every value is checked here.
 const validParty = (party: number) => Number.isInteger(party) && party >= 1 && party <= MAX_PARTY;
@@ -39,6 +41,8 @@ async function passedBotCheck(token: string) {
   } catch { return false; }
 }
 
+const dubaiWhen = (at: Date) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(at) + ' (Dubai time)';
+
 export type BookingResult = { error?: string; reference?: string };
 
 export async function requestBooking(form: FormData): Promise<BookingResult> {
@@ -63,5 +67,37 @@ export async function requestBooking(form: FormData): Promise<BookingResult> {
   if (tableId !== null && (await tableOptions(slot.at, party)).find(t => t.id === tableId)?.state !== 'free') return { error: 'That table is no longer free. Choose another one.' };
 
   const reference = await createBooking({ name, phone, party, at: slot.at, notes, tableId, client });
+  if (reference) after(() => emailStaff(`New booking request: ${name}, ${party} guests`, [
+    `${name} · ${party} ${party === 1 ? 'guest' : 'guests'}`, `${dubaiWhen(slot.at)}`, `Phone: ${phone}`, notes ? `Note: ${notes}` : '', `Reference: ${reference}`,
+  ].filter(Boolean)));
   return reference ? { reference } : { error: 'That table has just been taken. Choose another table or time.' };
+}
+
+export type TrackResult = { error?: string; booking?: GuestBooking; cancelled?: boolean };
+
+/** Reads the reference and phone fields. The same wording is used whether the reference or the phone was wrong. */
+async function guestKey(form: FormData) {
+  const reference = String(form.get('reference') ?? '').trim().toUpperCase();
+  const phone = String(form.get('phone') ?? '').trim().replace(/[\s().-]/g, '');
+  if (!/^WOK-[0-9A-F]{8}$/.test(reference) || !/^\+?\d{7,15}$/.test(phone)) return null;
+  return { reference, phone };
+}
+const NOT_FOUND = 'We could not find a booking with that reference and phone number. Check them and try again, or call us.';
+
+/** "Check my booking": look up one booking by its reference and the phone number it was made with. */
+export async function lookupBooking(form: FormData): Promise<TrackResult> {
+  if (!await passedBotCheck(String(form.get('cf-turnstile-response') ?? ''))) return { error: 'We could not check that you are human. Reload the page and try again, or call us.' };
+  const key = await guestKey(form);
+  const booking = key ? await findGuestBooking(key.reference, key.phone) : null;
+  return booking ? { booking } : { error: NOT_FOUND };
+}
+
+/** A guest cancels their own upcoming booking. Staff are emailed so the table can be given to someone else. */
+export async function cancelMyBooking(form: FormData): Promise<TrackResult> {
+  const key = await guestKey(form);
+  if (!key) return { error: NOT_FOUND };
+  const before = await findGuestBooking(key.reference, key.phone);
+  if (!before?.canCancel || !await cancelGuestBooking(key.reference, key.phone)) return { error: 'This booking can no longer be cancelled online. Please call us.' };
+  after(() => emailStaff(`Booking cancelled by guest: ${before.name}`, [`${before.name} · ${before.party} guests`, dubaiWhen(new Date(before.at)), `Table: ${before.table ?? before.area}`, `Reference: ${before.reference}`]));
+  return { booking: { ...before, status: 'cancelled', canCancel: false }, cancelled: true };
 }

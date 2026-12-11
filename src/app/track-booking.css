@@ -1,0 +1,21 @@
+.track{padding-top:170px;min-height:80vh}
+.track h1{font-size:clamp(54px,9vw,90px);color:var(--crimson);margin-bottom:16px}
+.track .eyebrow{color:var(--crimson)}
+.track-intro{max-width:520px;margin-bottom:28px}
+.track-card{max-width:520px;padding:26px;border:1.5px solid #e4d6bd;border-radius:22px;background:#fffaf0}
+.track-card label{display:block;margin-bottom:16px;font-size:14px;font-weight:700}
+.track-card input{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 12px;border:1.5px solid #d9c9ad;border-radius:10px;background:#fff;font-size:16px}
+.track-card .tb-turnstile{margin-bottom:16px}
+.track-primary,.track-cancel{width:100%;min-height:52px;border:0;border-radius:12px;font-weight:900;font-size:16px;letter-spacing:.03em;text-transform:uppercase}
+.track-primary{background:var(--yellow);color:var(--ink)}
+.track-cancel{margin-top:18px;border:2px solid var(--crimson);background:transparent;color:var(--crimson)}
+.track-status{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:30px;background:#efe2c8;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.track-status[data-status="confirmed"],.track-status[data-status="seated"]{background:#d8efd9;color:#1c5a24}
+.track-status[data-status="cancelled"],.track-status[data-status="no_show"]{background:#f3d3d8;color:var(--wine)}
+.track-card dl{margin:18px 0 0;border-top:1.5px solid #e4d6bd}
+.track-card dl>div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px dashed #e4d6bd}
+.track-card dt{color:#7b6755;font-size:13px}.track-card dd{margin:0;font-weight:700;text-align:right}
+.track-alert{margin:14px 0 0;color:#a01c1c;font-weight:700}
+.track-note{margin:10px 0 0;font-size:13px;color:#7b6755}
+.track-link{display:block;margin:12px auto 0;padding:8px;border:0;background:none;color:var(--crimson);font-weight:700;text-decoration:underline;text-align:center}
+@media(max-width:600px){.track{padding-top:140px}.track-card{padding:20px}}

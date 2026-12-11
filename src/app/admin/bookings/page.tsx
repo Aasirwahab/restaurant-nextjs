@@ -16,7 +16,18 @@ const statusName: Record<Status, string> = { pending: 'Waiting', confirmed: 'Con
 // wa.me needs the country code; local numbers starting with 0 are UAE ones.
 // The service day runs to 05:00, so a 00:30 booking belongs to the evening before.
 const serviceDate = (at: string) => dubaiDate(new Date(new Date(at).getTime() - 5 * 3_600_000));
-const whatsapp = (phone: string) => `https://wa.me/${phone.replace(/^\+|^00/, '').replace(/^0/, '971')}`;
+const whatsapp = (phone: string, text: string) => `https://wa.me/${phone.replace(/^\+|^00/, '').replace(/^0/, '971')}?text=${encodeURIComponent(text)}`;
+const whenText = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+/** The message staff send on WhatsApp, written for where the booking is now. They press send themselves. */
+function messageFor(b: AdminBooking) {
+ const guests = `${b.party_size} ${b.party_size === 1 ? 'guest' : 'guests'}`;
+ const where = b.table_label ? `table ${b.table_label} (${b.area})` : b.area;
+ const when = whenText.format(new Date(b.booking_at));
+ if (b.status === 'confirmed') return { label: 'Send confirmation', text: `Hello ${b.customer_name}, your table at The Wok is confirmed: ${guests}, ${where}, ${when}. Reference ${b.reference}. We look forward to seeing you! If anything changes, just reply here.` };
+ if (b.status === 'cancelled') return { label: 'WhatsApp', text: `Hello ${b.customer_name}, your booking at The Wok for ${when} (reference ${b.reference}) has been cancelled. Reply here if you would like to book another time.` };
+ return { label: 'WhatsApp', text: `Hello ${b.customer_name}, this is The Wok. We received your table request for ${guests} on ${when} (reference ${b.reference}). We will confirm it shortly.` };
+}
 const tableLook: Record<string, string> = {
  free: 'border-emerald-300 bg-emerald-50',
  pending: 'border-amber-300 bg-amber-50',
@@ -55,7 +66,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
    <ul className="divide-y divide-amber-200 text-sm">{waiting.map(b => <li key={b.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2">
     <Link href={link(serviceDate(b.booking_at), clock.format(new Date(b.booking_at)))} className="w-32 font-semibold hover:underline">{shortDay.format(new Date(b.booking_at))} · {clock.format(new Date(b.booking_at))}</Link>
     <span className="min-w-40 flex-1">{b.customer_name} · {b.party_size} · {b.table_label ? `table ${b.table_label}` : b.area}</span>
-    <Phone phone={b.phone}/>
+    <Phone b={b}/>
     <StatusButtons id={b.id} status={b.status} name={b.customer_name}/>
    </li>)}</ul>
   </section>}
@@ -99,9 +110,10 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
  </>;
 }
 
-function Phone({ phone }: { phone: string }) {
- if (phone === 'walk-in') return <span className="text-stone-500">Walk-in</span>;
- return <span><a href={`tel:${phone}`} className="font-medium hover:underline">{phone}</a> · <a href={whatsapp(phone)} target="_blank" rel="noreferrer" className="text-[var(--crimson)] hover:underline">WhatsApp</a></span>;
+function Phone({ b }: { b: AdminBooking }) {
+ if (b.phone === 'walk-in') return <span className="text-stone-500">Walk-in</span>;
+ const { label, text } = messageFor(b);
+ return <span><a href={`tel:${b.phone}`} className="font-medium hover:underline">{b.phone}</a> · <a href={whatsapp(b.phone, text)} target="_blank" rel="noreferrer" className="font-semibold text-[var(--crimson)] hover:underline">{label}</a></span>;
 }
 
 function Legend() {
@@ -134,7 +146,7 @@ function BookingRow({ b }: { b: AdminBooking }) {
    <div className="text-stone-500">{b.area}{b.table_label ? ` · table ${b.table_label}` : ''} · {b.reference}</div>
    {b.notes && <div className="text-stone-700">“{b.notes}”</div>}
   </div>
-  <Phone phone={b.phone}/>
+  <Phone b={b}/>
   <span className="w-24 text-stone-500">{statusName[b.status]}</span>
   <StatusButtons id={b.id} status={b.status} name={b.customer_name}/>
   {live && <MoveBooking id={b.id} name={b.customer_name} party={b.party_size} date={serviceDate(b.booking_at)} time={clock.format(new Date(b.booking_at))}/>}

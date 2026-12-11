@@ -14,6 +14,7 @@ import './bar-fidelity.css';
 import './footer-cart.css';
 import './table-booking.css';
 import './booking-refinement.css';
+import './track-booking.css';
 import { introReloadScript } from '@/components/intro-bootstrap';
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-display', display: 'swap' });

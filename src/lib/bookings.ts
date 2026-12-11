@@ -158,3 +158,23 @@ export async function moveBooking(id: string, at: Date, tableId: number | null):
   ], { isolationLevel: 'ReadCommitted' });
   return rows.length > 0;
 }
+
+export type GuestBooking = { reference: string; name: string; party: number; at: string; area: string; table: string | null; status: Status; notes: string | null; canCancel: boolean };
+
+/** A guest's own booking. Both the reference and the phone number must match. */
+export async function findGuestBooking(reference: string, phone: string): Promise<GuestBooking | null> {
+  const rows = await sql`select b.reference, b.customer_name, b.party_size, b.booking_at, b.area, t.label as table_label, b.status, b.notes
+    from bookings b left join dining_tables t on t.id = b.table_id where b.reference = ${reference} and b.phone = ${phone}`;
+  const b = rows[0];
+  if (!b) return null;
+  const at = new Date(b.booking_at);
+  return { reference: b.reference, name: b.customer_name, party: b.party_size, at: at.toISOString(), area: b.area, table: b.table_label, status: b.status,
+    notes: b.notes, canCancel: (b.status === 'pending' || b.status === 'confirmed') && at > new Date() };
+}
+
+/** Cancel a guest's own upcoming booking. Seated or finished ones cannot be cancelled here. */
+export async function cancelGuestBooking(reference: string, phone: string) {
+  const rows = await sql`update bookings set status = 'cancelled', updated_at = now()
+    where reference = ${reference} and phone = ${phone} and status in ('pending','confirmed') and booking_at > now() returning id`;
+  return rows.length > 0;
+}

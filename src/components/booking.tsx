@@ -103,6 +103,7 @@ export function Booking() {
   <div className="tb-panel tb-done" role="status">
    <p>Your reference is <strong>{result.reference}</strong>.</p>
    <p>Your table is not confirmed yet. We’ll contact you by phone or WhatsApp.</p>
+   <p>You can check or cancel it any time on <a href={`/my-booking?ref=${result.reference}`} className="tb-link" style={{display:'inline',margin:0,padding:0}}>Check my booking</a>. Keep your reference and phone number.</p>
    <CheckCircle2 size={42} aria-hidden/><p>We’ll confirm the details with you before your visit.</p><button type="button" className="tb-link" onClick={() => { setResult({}); setPickedId(null); setStep('evening'); setTime(''); setAttempt(a => a + 1); }}>Book another table</button>
   </div>
  </section>;
