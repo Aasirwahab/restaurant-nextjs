@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Booking } from '@/components/experience';
+import { Booking } from '@/components/booking';
 import { CravingNavigation } from '@/components/craving-navigation';
 import { FeaturedOffers } from '@/components/featured-offers';
 import { RotatingHero } from '@/components/rotating-hero';

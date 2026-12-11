@@ -13,6 +13,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
   <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-stone-200 bg-white px-4 py-3 sm:px-8">
    <Link href="/admin" className="text-lg font-bold text-[var(--crimson)]">The Wok · Admin</Link>
    {staff.role && <nav className="flex gap-4 text-sm font-medium" aria-label="Admin">
+    <Link href="/admin/bookings" className="hover:underline">Bookings</Link>
     <Link href="/admin/menu" className="hover:underline">Menu</Link>
     {staff.role === 'owner' && <Link href="/admin/staff" className="hover:underline">Staff</Link>}
     <Link href="/" className="text-stone-500 hover:underline">View site ↗</Link>
