@@ -20,9 +20,9 @@ export async function getTables(date: string, time: string, party: number): Prom
 /** A hash of the visitor's address, so we can limit requests without storing the address itself. */
 async function visitor() {
   const list = await headers();
-  // x-real-ip is set by the host (Vercel), not the visitor. Otherwise use the last forwarded entry, which our own proxy adds;
-  // the first entries can be typed in by the visitor.
-  const ip = list.get('x-real-ip')?.trim() || list.get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'unknown';
+  // Vercel sets x-vercel-forwarded-for itself, so visitors cannot fake it. Elsewhere these headers are only
+  // trustworthy behind a proxy that overwrites them; this limit is a speed bump, not the only defence.
+  const ip = list.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || list.get('x-real-ip')?.trim() || list.get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'unknown';
   return createHash('sha256').update(`the-wok-bookings:${ip}`).digest('hex').slice(0, 32);
 }
 
