@@ -26,6 +26,19 @@ async function visitor() {
   return createHash('sha256').update(`the-wok-bookings:${ip}`).digest('hex').slice(0, 32);
 }
 
+/** Cloudflare Turnstile: true if the visitor passed the check. Skipped (true) until TURNSTILE_SECRET_KEY is set. */
+async function passedBotCheck(token: string) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (!token || token.length > 2048) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', body: new URLSearchParams({ secret, response: token }), signal: AbortSignal.timeout(5000),
+    });
+    return ((await res.json()) as { success?: boolean }).success === true;
+  } catch { return false; }
+}
+
 export type BookingResult = { error?: string; reference?: string };
 
 export async function requestBooking(form: FormData): Promise<BookingResult> {
@@ -36,6 +49,7 @@ export async function requestBooking(form: FormData): Promise<BookingResult> {
   const phone = text('phone').replace(/[\s().-]/g, '');
 
   if (text('website')) return { error: 'We could not send your request. Please call us.' }; // hidden field only bots fill in
+  if (!await passedBotCheck(text('cf-turnstile-response'))) return { error: 'We could not check that you are human. Reload the page and try again, or call us.' };
   if (!isBookableDate(date, new Date()) || !validParty(party)) return { error: 'Choose a date and number of guests.' };
   if (tableId !== null && !Number.isInteger(tableId)) return { error: 'Choose a table on the map.' };
   if (!name || name.length > 120) return { error: 'Enter your name.' };

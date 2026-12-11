@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, Clock, Hand, LocateFixed, RotateCw, ShieldCheck, Users, ZoomIn, ZoomOut } from 'lucide-react';
+import { Turnstile } from '@/components/turnstile';
 import { getTables, getTimes, requestBooking, type BookingResult } from '@/app/(site)/booking-actions';
 import { DAYS_AHEAD, MAX_PARTY, addDays, dubaiDate, type TableOption, type TableState } from '@/lib/booking-rules';
 import { COUNTER, LANTERNS, PLANTS, SPOTS, STOOLS, ZONES, chairsFor } from '@/lib/floor-plan';
@@ -22,6 +23,7 @@ const dayLabel = (d: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'sho
 const DEFAULT_SPIN = -12;
 const EMPTY_TABLES:TableOption[]=[];
 const STEPS=['Your evening','Your table','Your details','Review'] as const;
+const SITE_KEY=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 type BookingStep='evening'|'table'|'details'|'review';
 
 export function Booking() {
@@ -34,6 +36,7 @@ export function Booking() {
  const [pickedId, setPickedId] = useState<number | 'auto' | null>(null);
  const [step, setStep] = useState<BookingStep>('evening');
  const [contact,setContact]=useState({name:'',phone:'',notes:'',website:''});
+ const [token,setToken]=useState('');
  const [result, setResult] = useState<BookingResult>({});
  const [sending, start] = useTransition();
  const [preferredMode, setMode] = useState<'d3' | 'd2'>();
@@ -92,7 +95,7 @@ export function Booking() {
  const scenePickedId=picked&&picked!=='auto'?picked.id:null;
  const sceneState={tables,fresh,pickedId:scenePickedId,focus:focus??null,narrow,spin,zoom};
  const toDetails = () => {if(picked)scrollToStep('details');};
- function sendRequest(){if(!picked||sending)return;const data=new FormData();for(const [key,value] of Object.entries(contact))data.set(key,value);data.set('date',date);data.set('time',chosenTime);data.set('guests',String(guests));data.set('table',picked==='auto'?'':String(picked.id));start(async()=>{try{const next=await requestBooking(data);setResult(next);if(next.error){setAttempt(a=>a+1);setStep('table');}}catch{setResult({error:'We could not send your request. Please try again. Your details have been kept.'});}});}
+ function sendRequest(){if(!picked||sending)return;const data=new FormData();for(const [key,value] of Object.entries(contact))data.set(key,value);data.set('date',date);data.set('time',chosenTime);data.set('guests',String(guests));data.set('table',picked==='auto'?'':String(picked.id));data.set('cf-turnstile-response',token);start(async()=>{try{const next=await requestBooking(data);setResult(next);if(next.error){setAttempt(a=>a+1);setStep('table');}}catch{setResult({error:'We could not send your request. Please try again. Your details have been kept.'});}});}
  const resetView = () => { setSpin(DEFAULT_SPIN); setZoom(1); setArea(undefined); };
 
  if (result.reference) return <section className="table-booking section" id="booking" aria-labelledby="booking-title">
@@ -195,7 +198,7 @@ export function Booking() {
    </div>
 
    <aside className="tb-panel" ref={panelRef} aria-label="Your booking">
-    {current==='review'&&picked?<div className="tb-review"><span className="tb-panel-eyebrow">One last look</span><h3 data-step-title tabIndex={-1}>Your evening,<br/>all together.</h3><p className="tb-pick">{pickedName}</p><ul className="tb-facts"><li><CalendarDays size={18}/>{dayLabel(date)}</li><li><Clock size={18}/>{chosenTime}</li><li><Users size={18}/>{guests} guests</li></ul><dl><div><dt>Your name</dt><dd>{contact.name}</dd></div><div><dt>Contact number</dt><dd>{contact.phone}</dd></div>{contact.notes&&<div><dt>Your note</dt><dd>{contact.notes}</dd></div>}</dl><PreorderSummary/><p className="tb-confirmation-note"><ShieldCheck size={18}/>This is a reservation request. Our team will contact you to confirm your table.</p><button type="button" className="tb-primary" disabled={sending} onClick={sendRequest}>{sending?'Sending your request…':'Request this table'}<ArrowRight size={16}/></button><button className="tb-link" disabled={sending} onClick={()=>scrollToStep('details')}>Edit your details</button></div>:current === 'details' && picked ? <form onSubmit={e => {e.preventDefault();if(!contact.name.trim()){e.currentTarget.querySelector<HTMLInputElement>('[name="name"]')?.focus();return;}const phone=e.currentTarget.querySelector<HTMLInputElement>('[name="phone"]');if(!/^\+?\d{7,15}$/.test(contact.phone.replace(/[\s().-]/g,''))){phone?.setCustomValidity('Enter a phone number with 7 to 15 digits, including your country code.');phone?.reportValidity();return;}scrollToStep('review');}}>
+    {current==='review'&&picked?<div className="tb-review"><span className="tb-panel-eyebrow">One last look</span><h3 data-step-title tabIndex={-1}>Your evening,<br/>all together.</h3><p className="tb-pick">{pickedName}</p><ul className="tb-facts"><li><CalendarDays size={18}/>{dayLabel(date)}</li><li><Clock size={18}/>{chosenTime}</li><li><Users size={18}/>{guests} guests</li></ul><dl><div><dt>Your name</dt><dd>{contact.name}</dd></div><div><dt>Contact number</dt><dd>{contact.phone}</dd></div>{contact.notes&&<div><dt>Your note</dt><dd>{contact.notes}</dd></div>}</dl><PreorderSummary/><p className="tb-confirmation-note"><ShieldCheck size={18}/>This is a reservation request. Our team will contact you to confirm your table.</p>{SITE_KEY&&<Turnstile siteKey={SITE_KEY} onToken={setToken}/>}<button type="button" className="tb-primary" disabled={sending||(!!SITE_KEY&&!token)} onClick={sendRequest}>{sending?'Sending your request…':SITE_KEY&&!token?'Checking you are human…':'Request this table'}<ArrowRight size={16}/></button><button className="tb-link" disabled={sending} onClick={()=>scrollToStep('details')}>Edit your details</button></div>:current === 'details' && picked ? <form onSubmit={e => {e.preventDefault();if(!contact.name.trim()){e.currentTarget.querySelector<HTMLInputElement>('[name="name"]')?.focus();return;}const phone=e.currentTarget.querySelector<HTMLInputElement>('[name="phone"]');if(!/^\+?\d{7,15}$/.test(contact.phone.replace(/[\s().-]/g,''))){phone?.setCustomValidity('Enter a phone number with 7 to 15 digits, including your country code.');phone?.reportValidity();return;}scrollToStep('review');}}>
      <span className="tb-panel-eyebrow">Nearly there</span><h3 data-step-title tabIndex={-1}>Who’s joining us?</h3>
      <p className="tb-pick">{pickedName}</p>
      <p className="tb-sub">{dayLabel(date)} · {chosenTime} · {guests} {guests === 1 ? 'guest' : 'guests'}</p>
