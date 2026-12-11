@@ -15,7 +15,7 @@ const load = () => loading ??= new Promise<Api>((resolve, reject) => {
  document.head.append(script);
 });
 
-/** Cloudflare's invisible bot check. It only shows something if it needs the visitor to prove they are human. */
+/** Cloudflare's invisible bot check. It shows a small Cloudflare box that ticks itself for most visitors. */
 export function Turnstile({ siteKey, onToken }: { siteKey: string; onToken: (token: string) => void }) {
  const box = useRef<HTMLDivElement>(null);
  const callback = useRef(onToken);
@@ -25,7 +25,7 @@ export function Turnstile({ siteKey, onToken }: { siteKey: string; onToken: (tok
   load().then(api => {
    if (gone || !box.current) return;
    id = api.render(box.current, {
-    sitekey: siteKey, appearance: 'interaction-only', size: 'flexible',
+    sitekey: siteKey, size: 'flexible',
     callback: (t: string) => callback.current(t),
     'expired-callback': () => callback.current(''),
     'error-callback': () => callback.current(''),
