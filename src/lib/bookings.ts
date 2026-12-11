@@ -3,9 +3,18 @@ import { randomBytes } from 'node:crypto';
 import { sql } from './db';
 import { HOLD_MINUTES, MAX_PENDING_PER_VISITOR, MAX_UPCOMING_PER_PHONE, slotsFor, tableStates, weekday, type Hours, type Status, type TableOption } from './booking-rules';
 
-export async function daySlots(date: string) {
+async function dayHours(date: string) {
   const rows = await sql`select opens::text, closes::text, is_closed from opening_hours where weekday = ${weekday(date)}`;
-  return slotsFor(date, rows[0] as Hours | undefined, new Date());
+  return rows[0] as Hours | undefined;
+}
+
+export async function daySlots(date: string) {
+  return slotsFor(date, await dayHours(date), new Date());
+}
+
+/** Every start time in this day's opening hours, past ones too. For the staff view. */
+export async function allSlots(date: string) {
+  return slotsFor(date, await dayHours(date), new Date(0));
 }
 
 /** Times on this date when at least one big-enough table is free. */
@@ -27,11 +36,13 @@ export async function freeTimes(date: string, party: number) {
   return slots.filter(slot => [...tables.values()].some(taken => taken.every(at => Math.abs(at - slot.at.getTime()) >= hold))).map(slot => slot.time);
 }
 
-/** Every active table and whether this group can pick it at this time. Without a time, all are 'idle'. */
-export async function tableOptions(at: Date | null, party: number): Promise<TableOption[]> {
+/** Every active table and whether this group can pick it at this time. Without a time, all are 'idle'.
+ * exclude: a booking to ignore, so staff can move it without it blocking itself. */
+export async function tableOptions(at: Date | null, party: number, exclude: string | null = null): Promise<TableOption[]> {
   const when = at?.toISOString() ?? null;
   const rows = await sql`select t.id, t.label, t.area, t.seats,
       exists (select 1 from bookings b where b.table_id = t.id and b.status in ('pending','confirmed','seated')
+        and (${exclude}::uuid is null or b.id <> ${exclude}::uuid)
         and b.booking_at > ${when}::timestamptz - make_interval(mins => ${HOLD_MINUTES}::int)
         and b.booking_at < ${when}::timestamptz + make_interval(mins => ${HOLD_MINUTES}::int)) as taken
     from dining_tables t where t.is_active order by t.label`;
@@ -75,8 +86,75 @@ export async function createBooking({ name, phone, party, at, notes, tableId, cl
 
 export type AdminBooking = { id: string; reference: string; customer_name: string; phone: string; party_size: number; booking_at: string; area: string; table_label: string | null; status: Status; notes: string | null };
 
-export async function upcomingBookings() {
+
+export type RoomBooking = { id: string; reference: string; customer_name: string; party_size: number; booking_at: string; status: Status; table_id: number };
+export type RoomTable = { id: number; label: string; area: string; seats: number; bookings: RoomBooking[] };
+
+/** Each active table with the live bookings that hold it at this moment (within the hold time either side). */
+export async function roomAt(at: Date): Promise<RoomTable[]> {
+  const when = at.toISOString();
+  const [tables, bookings] = await Promise.all([
+    sql`select id, label, area, seats from dining_tables where is_active order by label`,
+    sql`select id, reference, customer_name, party_size, booking_at, status, table_id from bookings
+      where table_id is not null and status in ('pending','confirmed','seated')
+        and booking_at > ${when}::timestamptz - make_interval(mins => ${HOLD_MINUTES}::int)
+        and booking_at < ${when}::timestamptz + make_interval(mins => ${HOLD_MINUTES}::int)
+      order by booking_at`,
+  ]);
+  return tables.map(t => ({ ...t, bookings: bookings.filter(b => b.table_id === t.id) })) as RoomTable[];
+}
+
+/** One service day: from 05:00 on this date to 05:00 the next, so after-midnight bookings stay with their evening. */
+export async function dayBookings(date: string) {
+  const from = `${date}T05:00:00+04:00`;
   return await sql`select b.id, b.reference, b.customer_name, b.phone, b.party_size, b.booking_at, b.area, t.label as table_label, b.status, b.notes
     from bookings b left join dining_tables t on t.id = b.table_id
-    where b.booking_at > now() - interval '12 hours' order by b.booking_at, b.created_at limit 500` as AdminBooking[];
+    where b.booking_at >= ${from}::timestamptz and b.booking_at < ${from}::timestamptz + interval '1 day'
+    order by b.booking_at, b.created_at limit 500` as AdminBooking[];
+}
+
+export async function waitingBookings() {
+  return await sql`select b.id, b.reference, b.customer_name, b.phone, b.party_size, b.booking_at, b.area, t.label as table_label, b.status, b.notes
+    from bookings b left join dining_tables t on t.id = b.table_id
+    where b.status = 'pending' and b.booking_at > now() - interval '2 hours' order by b.booking_at limit 200` as AdminBooking[];
+}
+
+export type StaffBooking = { name: string; phone: string; party: number; at: Date; notes: string; tableId: number | null; status: 'confirmed' | 'seated' };
+
+/** A booking taken by staff (phone or walk-in). No visitor limits, but the table must still be big enough and free. */
+export async function staffCreateBooking({ name, phone, party, at, notes, tableId, status }: StaffBooking): Promise<string | null> {
+  const reference = `WOK-${randomBytes(4).toString('hex').toUpperCase()}`;
+  const when = at.toISOString();
+  const [, rows] = await sql.transaction([
+    sql`select pg_advisory_xact_lock(hashtext('bookings'))`,
+    sql`insert into bookings (reference, customer_name, phone, party_size, booking_at, area, table_id, notes, status)
+      select ${reference}::text, ${name}::text, ${phone}::text, ${party}::int, ${when}::timestamptz, t.area, t.id, ${notes || null}::text, ${status}::text
+      from dining_tables t
+      where t.is_active and t.seats >= ${party} and (${tableId}::int is null or t.id = ${tableId}::int)
+        and not exists (select 1 from bookings b where b.table_id = t.id and b.status in ('pending','confirmed','seated')
+          and b.booking_at > ${when}::timestamptz - make_interval(mins => ${HOLD_MINUTES}::int)
+          and b.booking_at < ${when}::timestamptz + make_interval(mins => ${HOLD_MINUTES}::int))
+      order by t.seats, t.id limit 1
+      returning reference`,
+  ], { isolationLevel: 'ReadCommitted' });
+  return (rows[0]?.reference as string) ?? null;
+}
+
+/** Move a live booking to another time and/or table. Returns false if that table is not free then. */
+export async function moveBooking(id: string, at: Date, tableId: number | null): Promise<boolean> {
+  const when = at.toISOString();
+  const [, rows] = await sql.transaction([
+    sql`select pg_advisory_xact_lock(hashtext('bookings'))`,
+    sql`update bookings b set booking_at = ${when}::timestamptz, table_id = t.id, area = t.area, updated_at = now()
+      from (select t.id, t.area from dining_tables t
+        where t.is_active and t.seats >= (select party_size from bookings where id = ${id}::uuid)
+          and (${tableId}::int is null or t.id = ${tableId}::int)
+          and not exists (select 1 from bookings o where o.table_id = t.id and o.id <> ${id}::uuid and o.status in ('pending','confirmed','seated')
+            and o.booking_at > ${when}::timestamptz - make_interval(mins => ${HOLD_MINUTES}::int)
+            and o.booking_at < ${when}::timestamptz + make_interval(mins => ${HOLD_MINUTES}::int))
+        order by t.seats, t.id limit 1) t
+      where b.id = ${id}::uuid and b.status in ('pending','confirmed','seated')
+      returning b.id`,
+  ], { isolationLevel: 'ReadCommitted' });
+  return rows.length > 0;
 }
