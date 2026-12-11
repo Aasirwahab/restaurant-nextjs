@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomBytes } from 'node:crypto';
 import { sql } from './db';
-import { HOLD_MINUTES, MAX_UPCOMING_PER_PHONE, slotsFor, tableStates, weekday, type Hours, type Status, type TableOption } from './booking-rules';
+import { HOLD_MINUTES, MAX_PENDING_PER_VISITOR, MAX_UPCOMING_PER_PHONE, slotsFor, tableStates, weekday, type Hours, type Status, type TableOption } from './booking-rules';
 
 export async function daySlots(date: string) {
   const rows = await sql`select opens::text, closes::text, is_closed from opening_hours where weekday = ${weekday(date)}`;
@@ -66,6 +66,7 @@ export async function createBooking({ name, phone, party, at, notes, tableId, cl
           and b.booking_at > ${when}::timestamptz - make_interval(mins => ${HOLD_MINUTES}::int)
           and b.booking_at < ${when}::timestamptz + make_interval(mins => ${HOLD_MINUTES}::int))
         and (select count(*) from bookings where phone = ${phone} and status in ('pending','confirmed') and booking_at > now()) < ${MAX_UPCOMING_PER_PHONE}::int
+        and (select count(*) from bookings where client_hash = ${client} and status = 'pending' and created_at > now() - interval '1 day') < ${MAX_PENDING_PER_VISITOR}::int
       order by t.seats, t.id limit 1
       returning reference`,
   ], { isolationLevel: 'ReadCommitted' });
