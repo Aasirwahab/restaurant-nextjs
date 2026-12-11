@@ -94,6 +94,8 @@ export async function lookupBooking(form: FormData): Promise<TrackResult> {
 
 /** A guest cancels their own upcoming booking. Staff are emailed so the table can be given to someone else. */
 export async function cancelMyBooking(form: FormData): Promise<TrackResult> {
+  // Same bot check as the lookup, so cancel cannot be used to guess references and phone numbers.
+  if (!await passedBotCheck(String(form.get('cf-turnstile-response') ?? ''))) return { error: 'We could not check that you are human. Reload the page and try again, or call us.' };
   const key = await guestKey(form);
   if (!key) return { error: NOT_FOUND };
   const before = await findGuestBooking(key.reference, key.phone);

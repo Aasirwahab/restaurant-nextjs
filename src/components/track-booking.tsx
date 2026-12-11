@@ -47,10 +47,11 @@ export function TrackBooking({ initialRef }: { initialRef: string }) {
     <div><dt>Reference</dt><dd>{booking.reference}</dd></div>
     {booking.notes && <div><dt>Your note</dt><dd>{booking.notes}</dd></div>}
    </dl>
-   {booking.canCancel && <button className="track-cancel" disabled={busy} onClick={() => {
+   {booking.canCancel && SITE_KEY && <Turnstile key={round} siteKey={SITE_KEY} onToken={setToken}/>}
+   {booking.canCancel && <button className="track-cancel" disabled={busy || waiting} onClick={() => {
     if (!confirm('Cancel this booking? Your table will be given to someone else.')) return;
-    start(async () => setResult(await cancelMyBooking(data())));
-   }}>{busy ? 'Cancelling…' : 'Cancel this booking'}</button>}
+    start(async () => { const next = await cancelMyBooking(data()); setResult(next.error ? { ...next, booking } : next); setToken(''); setRound(r => r + 1); });
+   }}>{busy ? 'Cancelling…' : waiting ? 'Checking you are human…' : 'Cancel this booking'}</button>}
    {booking.canCancel && <p className="track-note">Need a different time? Cancel this one and book a new table, or call us and we will move it.</p>}
    {result.error && <p role="alert" className="track-alert">{result.error}</p>}
    <button className="track-link" onClick={() => { setResult({}); setPhone(''); }}>Look up another booking</button>
