@@ -151,7 +151,5 @@
  .tb-tools button span,.tb-drag{display:none}
  .tb-tools button{padding:0 10px}
 }
-@media (prefers-reduced-motion:reduce){
- .tb-floor,.tb-tag,.tb-zone-tag,.tb-lantern{transition:none}
- .tb-sea,.tb-ring{animation:none}
-}
+html[data-motion="reduced"] .tb-floor,html[data-motion="reduced"] .tb-tag,html[data-motion="reduced"] .tb-zone-tag,html[data-motion="reduced"] .tb-lantern{transition:none}
+html[data-motion="reduced"] .tb-sea,html[data-motion="reduced"] .tb-ring{animation:none}

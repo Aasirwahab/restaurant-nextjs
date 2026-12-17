@@ -35,7 +35,7 @@ html[data-motion="full"] .refined-cocktails .drink-track{width:max-content;overf
 .cocktail-type-cursor{display:inline-block;width:2px;height:.82em;margin-left:.055em;background:currentColor;vertical-align:baseline;animation:cocktail-caret .85s step-end infinite}
 .cocktail-type-heading[data-typing="static"] .cocktail-type-cursor{display:none}
 @keyframes cocktail-caret{0%,45%{opacity:1}46%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){html:not([data-motion="full"]) .cocktail-type-cursor{animation:none;display:none}}
+html[data-motion="reduced"] .cocktail-type-cursor{animation:none;display:none}
 .refined-cocktails .drink-track{position:relative;z-index:1;padding:18px 5vw 65px;margin-top:-35px;gap:32px}
 .refined-cocktails .drink-track article{width:clamp(230px,19.5vw,345px);height:clamp(310px,26vw,440px);border-radius:15px;overflow:visible;transform:translateY(var(--lift)) rotate(var(--tilt));box-shadow:0 18px 22px #48272d30}
 .refined-cocktails .drink-track .bar-photo{border-radius:15px}
@@ -158,15 +158,13 @@ html[data-motion="full"] .refined-nights[data-paused="true"] .night-loop{animati
  .refined-stations .comparison-handle>span{width:40px;height:40px;font-size:11px}
  .station-marquee-bottom{font-size:55px;height:65px;margin-top:-3px}
 }
-@media(prefers-reduced-motion:reduce){
- .cocktail-title h2>span{animation:none}
- .night-loop,.station-marquee>div{animation:none}
- .night-window{overflow-x:auto}
-.night-window{scrollbar-width:none}
-.night-window::-webkit-scrollbar{display:none}
- .night-loop>.night-group:nth-child(2){display:none}
- .night-group article{transition:none;transform:none}
- .refined-cocktails{height:auto}
- .refined-cocktails .reel-sticky{height:auto;min-height:680px}
- .refined-cocktails .drink-track{width:100%;overflow-x:auto;transform:none!important;padding-bottom:75px}
-}
+html[data-motion="reduced"] .cocktail-title h2>span{animation:none}
+html[data-motion="reduced"] .night-loop,html[data-motion="reduced"] .station-marquee>div{animation:none}
+html[data-motion="reduced"] .night-window{overflow-x:auto}
+html[data-motion="reduced"] .night-window{scrollbar-width:none}
+html[data-motion="reduced"] .night-window::-webkit-scrollbar{display:none}
+html[data-motion="reduced"] .night-loop>.night-group:nth-child(2){display:none}
+html[data-motion="reduced"] .night-group article{transition:none;transform:none}
+html[data-motion="reduced"] .refined-cocktails{height:auto}
+html[data-motion="reduced"] .refined-cocktails .reel-sticky{height:auto;min-height:680px}
+html[data-motion="reduced"] .refined-cocktails .drink-track{width:100%;overflow-x:auto;transform:none!important;padding-bottom:75px}

@@ -89,7 +89,7 @@ footer.site-footer{display:block;background:var(--indigo);color:var(--ivory);mar
  .site-footer .footer-bottom small{flex-basis:100%;font-size:8px}
  .site-footer .footer-bottom>span{margin-right:auto}
 }
-@media(prefers-reduced-motion:reduce){.cart-dialog[open],.cart-badge{animation:none}}
+html[data-motion="reduced"] .cart-dialog[open],html[data-motion="reduced"] .cart-badge{animation:none}
 .header-cart::before{content:'';position:absolute;inset:-5px}
 html{scrollbar-gutter:stable}
 .site-footer .footer-top{flex-direction:row}

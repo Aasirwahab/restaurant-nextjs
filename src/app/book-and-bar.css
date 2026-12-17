@@ -82,11 +82,9 @@
  .night-rail{overflow-x:auto;padding-bottom:25px;scroll-snap-type:x mandatory}
  .night-rail article{flex:0 0 67vw}
 }
-@media(prefers-reduced-motion:reduce){
- .turning-leaf,.cocktail-ribbon-track{animation:none;transition:none}
- .cocktail-reel{height:auto}
- .cocktail-reel .reel-sticky{position:relative;height:auto;min-height:650px}
- .cocktail-reel .drink-track{width:100%;overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory;padding-bottom:60px}
- .cocktail-reel .drink-track article{scroll-snap-align:center}
- .offer-carousel{scroll-behavior:auto}
-}
+html[data-motion="reduced"] .turning-leaf,html[data-motion="reduced"] .cocktail-ribbon-track{animation:none;transition:none}
+html[data-motion="reduced"] .cocktail-reel{height:auto}
+html[data-motion="reduced"] .cocktail-reel .reel-sticky{position:relative;height:auto;min-height:650px}
+html[data-motion="reduced"] .cocktail-reel .drink-track{width:100%;overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory;padding-bottom:60px}
+html[data-motion="reduced"] .cocktail-reel .drink-track article{scroll-snap-align:center}
+html[data-motion="reduced"] .offer-carousel{scroll-behavior:auto}

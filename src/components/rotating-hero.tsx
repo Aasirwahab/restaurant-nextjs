@@ -44,6 +44,14 @@ function HeroTable({dishes}:{dishes:Dish[]}) {
  const profile = focusProfiles[dish.id];
  const angleStep = 360/dishes.length;
 
+ useEffect(()=>{
+  function replay(){
+   if(scrollY<50&&!location.hash&&!detail&&!transferring)setPhase('loading');
+  }
+  window.addEventListener('loomi-replay-intro',replay);
+  return()=>window.removeEventListener('loomi-replay-intro',replay);
+ },[detail,transferring]);
+
  function resetDrag(){hero.current?.style.removeProperty('--hero-drag');if(hero.current)delete hero.current.dataset.dragging;}
  function swipeStart(e:ReactPointerEvent<HTMLElement>){
   if(phase!=='ready'||detail||transferring||!e.isPrimary||e.button!==0)return;

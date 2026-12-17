@@ -1,4 +1,5 @@
 'use client';
+import { motionReduced } from './motion-preference';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, Clock, Hand, LocateFixed, RotateCw, ShieldCheck, Users, ZoomIn, ZoomOut } from 'lucide-react';
 import { Turnstile } from '@/components/turnstile';
@@ -90,7 +91,7 @@ export function Booking() {
  const floorStyle = { transform: `rotateX(${tilt}deg) rotateZ(${turn}deg) scale(${scale}) translate(${tx}%, ${ty}%)` };
 
  const endDrag = () => { if(drag.current?.moved){suppressTableClick.current=true;if(dragReset.current)clearTimeout(dragReset.current);dragReset.current=setTimeout(()=>{suppressTableClick.current=false;},350);}drag.current = null; setDragging(false); };
- const scrollToStep=(next:BookingStep)=>{setStep(next);requestAnimationFrame(()=>{const target=next==='details'||next==='review'?panelRef.current:next==='table'&&narrow?mapRef.current:sectionRef.current;target?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});target?.querySelector<HTMLElement>('[data-step-title]')?.focus({preventScroll:true});});};
+ const scrollToStep=(next:BookingStep)=>{setStep(next);requestAnimationFrame(()=>{const target=next==='details'||next==='review'?panelRef.current:next==='table'&&narrow?mapRef.current:sectionRef.current;target?.scrollIntoView({behavior:motionReduced()?'instant':'smooth',block:'start'});target?.querySelector<HTMLElement>('[data-step-title]')?.focus({preventScroll:true});});};
  const choose = useCallback((id: number | 'auto') => { if(suppressTableClick.current)return;setPickedId(id); setStep('table'); setResult({}); },[]);
  const scenePickedId=picked&&picked!=='auto'?picked.id:null;
  const sceneState={tables,fresh,pickedId:scenePickedId,focus:focus??null,narrow,spin,zoom};

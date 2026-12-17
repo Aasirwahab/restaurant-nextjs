@@ -91,5 +91,15 @@ body{padding-bottom:var(--marquee-height)}
  .rotating-hero .focused-ingredient-cloud{gap:7px 3px}
  .rotating-hero .focused-ingredient-cloud .ingredient-cutout{width:50px;height:50px}
 }
-@media(prefers-reduced-motion:reduce){.marquee-track{animation:none!important}.marquee-content[aria-hidden="true"]{display:none}.restaurant-marquee{overflow-x:auto}.marquee-toggle{display:none}}
+html[data-motion="reduced"] .marquee-track{animation:none!important}
+html[data-motion="reduced"] .marquee-content[aria-hidden="true"]{display:none}
+.marquee-window{height:100%;margin-right:62px;overflow:hidden}
+.site-motion{position:absolute;right:34px;top:1px;height:24px;width:24px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:16px;background:var(--indigo-deep);color:var(--ivory);font-size:11px;font-weight:700;white-space:nowrap}
+.motion-enable,html[data-motion="reduced"] .motion-reduce{display:none}
+html[data-motion="reduced"] .motion-enable{display:flex;gap:5px;align-items:center}
+html[data-motion="reduced"] .site-motion{right:4px;width:146px}
+html[data-motion="reduced"] .marquee-window{margin-right:154px;overflow-x:auto;scrollbar-width:none}
+html[data-motion="reduced"] .marquee-window::-webkit-scrollbar{display:none}
+@media(scripting:none){.site-motion{display:none}}
+html[data-motion="reduced"] .marquee-toggle{display:none}
 @media(scripting:none){.marquee-track{animation:none}.marquee-toggle{display:none}}

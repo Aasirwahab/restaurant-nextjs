@@ -1,4 +1,30 @@
 'use client';
-import { useEffect, useState } from 'react';
-export function motionReduced(){return document.documentElement.dataset.motion==='reduced';}
-export function MotionPreference(){const [reduced,setReduced]=useState(false);useEffect(()=>{let mounted=true;function sync(){setReduced(motionReduced());}queueMicrotask(()=>{if(mounted)sync();});window.addEventListener('wok-motion',sync);return()=>{mounted=false;window.removeEventListener('wok-motion',sync);};},[]);return <button className="motion-preference" aria-pressed={reduced} onClick={()=>{const next=!reduced;document.documentElement.dataset.motion=next?'reduced':'full';window.dispatchEvent(new Event('wok-motion'));setReduced(next);}}>{reduced?'Enable animations':'Reduce animations'}</button>;}
+
+import { Play, Accessibility } from 'lucide-react';
+
+export function motionReduced() {
+  return document.documentElement.dataset.motion === 'reduced';
+}
+
+function applyMotion(reduced: boolean) {
+  document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
+  window.dispatchEvent(new Event('wok-motion'));
+}
+
+export function MotionPreference() {
+  function toggle() {
+    const reduced = motionReduced();
+    try {
+      localStorage.setItem('loomi-motion', reduced ? 'full' : 'reduced');
+    } catch { /* Keep the choice for this page even without storage. */ }
+    applyMotion(!reduced);
+    if (reduced) window.dispatchEvent(new Event('loomi-replay-intro'));
+  }
+
+  return <button type="button" className="site-motion" onClick={toggle}>
+    <span className="motion-enable"><Play size={12} aria-hidden="true" />Enable animations</span>
+    <span className="motion-reduce" title="Reduce animations">
+      <Accessibility size={16} aria-hidden="true" /><span className="sr-only">Reduce animations</span>
+    </span>
+  </button>;
+}

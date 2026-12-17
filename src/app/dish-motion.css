@@ -8,7 +8,7 @@
 .rotating-hero[data-in-view="true"] .focused-dish-image{animation-play-state:running,running}
 .rotating-hero .current-plate .plate-photo img{animation:dish-revolve 90s linear infinite;animation-play-state:paused}
 .rotating-hero[data-in-view="true"] .current-plate .plate-photo img{animation-play-state:running}
-@keyframes dish-revolve{to{rotate:360deg}}
+@keyframes dish-revolve{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .rotating-hero[data-transfer="active"] .current-plate .plate-photo{opacity:0}
 .rotating-hero[data-transfer="active"] .hero-dish-navigation{pointer-events:none}
 .rotating-hero .plate-photo{transition:transform .4s,opacity .2s}
@@ -80,7 +80,7 @@ html[data-motion="full"] .sharing-plate.dish-landing{animation:dish-land .5s cub
  .focus-ingredient:nth-child(6){grid-column:3;justify-self:center}
  #table{scroll-margin-top:0}
 }
-@media(prefers-reduced-motion:reduce){.hero-theme-surface,.rotating-hero .focused-dish-image,.rotating-hero .current-plate .plate-photo img,.sharing-plate.dish-landing{animation:none!important}}
+html[data-motion="reduced"] .hero-theme-surface,html[data-motion="reduced"] .rotating-hero .focused-dish-image,html[data-motion="reduced"] .rotating-hero .current-plate .plate-photo img,html[data-motion="reduced"] .sharing-plate.dish-landing{animation:none!important}
 .craving-navigation{display:flex;align-items:center;gap:28px;max-width:1440px;margin:0 auto;padding:0 5% 32px;color:var(--ink);text-transform:none;letter-spacing:normal}
 .craving-title{flex:0 0 130px;color:var(--indigo)}
 .craving-title>span{font-size:18px}
@@ -110,7 +110,7 @@ html[data-motion="full"] .sharing-plate.dish-landing{animation:dish-land .5s cub
  .reference-kitchen .kitchen{min-height:390px}
  .reference-kitchen .kitchen h2{font-size:34px}
 }
-@media(prefers-reduced-motion:reduce){.craving-photo{transition:none}}
+html[data-motion="reduced"] .craving-photo{transition:none}
 .book-instructions{text-align:center;color:#8a7462;font-size:11px;margin:0 auto 15px;max-width:90%}
 .book-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .menu-book{touch-action:pan-y pinch-zoom;outline-offset:8px}
@@ -141,4 +141,4 @@ html[data-motion="full"] .sharing-plate.dish-landing{animation:dish-land .5s cub
  .book-controls>div{flex-wrap:nowrap;justify-content:flex-start}
  .book-controls>div button{flex-shrink:0}
 }
-@media(prefers-reduced-motion:reduce){.menu-book{transition:none}}
+html[data-motion="reduced"] .menu-book{transition:none}

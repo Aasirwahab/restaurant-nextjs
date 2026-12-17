@@ -77,4 +77,4 @@
  .focus-ingredient:last-child:nth-child(5){grid-column:2/span 2;justify-self:center}
  .rotating-hero[data-details="open"] .hero-bottom{display:none}
 }
-@media(prefers-reduced-motion:reduce){.focused-dish-image,.focus-ingredient{animation:none}}
+html[data-motion="reduced"] .focused-dish-image,html[data-motion="reduced"] .focus-ingredient{animation:none}

@@ -1,4 +1,5 @@
 'use client';
+import { motionReduced } from './motion-preference';
 
 import { useEffect, useRef } from 'react';
 import { BrandMark } from './brand-mark';
@@ -11,7 +12,6 @@ export function OpeningSequence({ phase, onPhase }: { phase: OpeningPhase; onPha
  const finish = useRef<() => void>(() => {});
 
  useEffect(() => {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const navigation=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;
   const replayReload=navigation?.type==='reload';
   const timers: ReturnType<typeof setTimeout>[] = [];
@@ -35,7 +35,7 @@ export function OpeningSequence({ phase, onPhase }: { phase: OpeningPhase; onPha
   finish.current = complete;
   // Hard reloads replay from the top, even after a scroll or hash navigation.
   // New deep-link visits and reduced motion still bypass the entrance.
-  if (motion.matches || (!replayReload && (location.hash || scrollY > 50))) {
+  if (motionReduced() || (!replayReload && (location.hash || scrollY > 50))) {
    queueMicrotask(complete);
    return () => { cancelled = true; };
   }
@@ -95,9 +95,9 @@ export function OpeningSequence({ phase, onPhase }: { phase: OpeningPhase; onPha
    if (!cancelled && !completed) schedule(reveal, Math.max(0, 1500 - (performance.now()-started)));
   });
   schedule(complete, 6500);
-  const onMotion = () => { if (motion.matches) complete(); };
+  const onMotion = () => { if (motionReduced()) complete(); };
   const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') complete(); };
-  motion.addEventListener('change', onMotion);
+  window.addEventListener('wok-motion', onMotion);
   window.addEventListener('keydown', onKey);
   return () => {
    cancelled = true;
@@ -105,7 +105,7 @@ export function OpeningSequence({ phase, onPhase }: { phase: OpeningPhase; onPha
    resize.disconnect();
    table?.removeEventListener('transitionend', onTableSettled);
    release();
-   motion.removeEventListener('change', onMotion);
+   window.removeEventListener('wok-motion', onMotion);
    window.removeEventListener('keydown', onKey);
   };
  }, [onPhase]);

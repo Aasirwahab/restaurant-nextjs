@@ -1,4 +1,5 @@
 'use client';
+import { motionReduced } from './motion-preference';
 
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
@@ -26,7 +27,7 @@ export function MenuBook(){
  function update(value:Turn|null){current.current=value;setTurn(value);}
  function finish(value:Turn){if(value.complete)setChapter(value.next);update(null);}
  function settle(complete:boolean){const value=current.current;if(!value)return;const next={...value,progress:complete?1:0,settling:true,complete};update(next);timer.current=setTimeout(()=>finish(next),650);}
- function go(next:number){if(current.current||next<0||next>=chapters.length||next===chapter)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){setChapter(next);return;}const value:Turn={next,direction:next>chapter?1:-1,progress:0,settling:false,complete:true};update(value);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(current.current===value)settle(true);}));}
+ function go(next:number){if(current.current||next<0||next>=chapters.length||next===chapter)return;if(motionReduced()){setChapter(next);return;}const value:Turn={next,direction:next>chapter?1:-1,progress:0,settling:false,complete:true};update(value);requestAnimationFrame(()=>requestAnimationFrame(()=>{if(current.current===value)settle(true);}));}
  function down(e:PointerEvent<HTMLDivElement>){if(e.pointerType!=='touch'||current.current)return;gesture.current={x:e.clientX,y:e.clientY,time:performance.now(),direction:null};}
  function move(e:PointerEvent<HTMLDivElement>){const start=gesture.current;if(!start||current.current?.settling)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(!start.direction){if(Math.abs(dy)>15&&Math.abs(dy)>Math.abs(dx)){gesture.current=null;return;}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.3)return;const direction=dx<0?1:-1;const next=chapter+direction;if(next<0||next>=chapters.length){gesture.current=null;return;}start.direction=direction;if(e.isTrusted)e.currentTarget.setPointerCapture(e.pointerId);ignoreClick.current=performance.now()+800;update({next,direction,progress:0,settling:false,complete:false});}const value=current.current;if(value)update({...value,progress:Math.max(0,Math.min(.98,-dx*start.direction/(e.currentTarget.clientWidth*.8)))});}
  function up(e:PointerEvent<HTMLDivElement>){const start=gesture.current;gesture.current=null;if(!start?.direction)return;ignoreClick.current=performance.now()+600;const dx=e.clientX-start.x;const value=current.current;if(value)settle(value.progress>.28||(Math.abs(dx)>45&&performance.now()-start.time<230));}
