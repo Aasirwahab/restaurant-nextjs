@@ -1,7 +1,6 @@
 /** One locally hosted photographic atlas; each window selects one cutout. */
 export const ingredientCells = {
- chilli:0,garlic:1,peanuts:2,sesame:3,scallion:4,ginger:5,cashews:6,pepper:7,
- truffle:8,greens:9,mango:10,pomelo:11,mint:12,prawns:13,noodles:14,rice:15,
+ chilli:0, garlic:1, cheese:2, sesame:3, onion:4, ginger:5, almonds:6, spice:7, loomi:8, lime:9, dates:10, lemon:11, mint:12, prawns:13, pita:14, rice:15
 } as const;
 export type IngredientKey=keyof typeof ingredientCells;
 export function IngredientCutout({ingredient}:{ingredient:IngredientKey}) {

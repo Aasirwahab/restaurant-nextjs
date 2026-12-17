@@ -37,7 +37,7 @@ export function AddBooking({ date: startDate, time: startTime, tableId, tables }
   if (r.reference) setTable('');
  })}>
   <fieldset className="flex gap-2 sm:col-span-2 lg:col-span-4" aria-label="Type of booking">
-   {([['phone', 'Phone booking'], ['walkin', 'Walk-in, seat now']] as const).map(([value, text]) => <label key={value} className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${kind === value ? 'border-[var(--crimson)] bg-[var(--crimson)] text-white' : 'border-stone-300'}`}>
+   {([['phone', 'Phone booking'], ['walkin', 'Walk-in, seat now']] as const).map(([value, text]) => <label key={value} className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${kind === value ? 'border-[var(--indigo)] bg-[var(--indigo)] text-white' : 'border-stone-300'}`}>
     <input type="radio" name="kind" value={value} checked={kind === value} onChange={() => { setKind(value); setResult({}); }} className="sr-only"/>{text}
    </label>)}
   </fieldset>
@@ -62,7 +62,7 @@ export function AddBooking({ date: startDate, time: startTime, tableId, tables }
   <label className="text-sm">Phone<input name="phone" type="tel" inputMode="tel" required={kind === 'phone'} placeholder={kind === 'walkin' ? 'Optional' : '+971…'} className={field}/></label>
   <label className="text-sm sm:col-span-2">Note<input name="notes" maxLength={300} placeholder="Birthday, high chair…" className={field}/></label>
   <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-4">
-   <button disabled={saving} className="rounded bg-[var(--crimson)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{saving ? 'Saving…' : kind === 'walkin' ? 'Seat walk-in' : 'Add confirmed booking'}</button>
+   <button disabled={saving} className="rounded bg-[var(--indigo)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">{saving ? 'Saving…' : kind === 'walkin' ? 'Seat walk-in' : 'Add confirmed booking'}</button>
    {result.reference && <p role="status" className="text-sm text-emerald-800">Saved as {result.reference}.</p>}
    {result.error && <p role="alert" className="text-sm text-red-700">{result.error}</p>}
   </div>

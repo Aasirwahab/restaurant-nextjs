@@ -11,7 +11,7 @@ const message: Record<Status, [string, string]> = {
  pending: ['Waiting for confirmation', 'We have your request. Our team will contact you by phone or WhatsApp to confirm your table.'],
  confirmed: ['Confirmed', 'Your table is confirmed. We look forward to seeing you.'],
  seated: ['Seated', 'You are at your table. Enjoy your evening.'],
- completed: ['Completed', 'Thank you for visiting The Wok.'],
+ completed: ['Completed', 'Thank you for visiting Loomi.'],
  cancelled: ['Cancelled', 'This booking is cancelled. You are welcome to book another table any time.'],
  no_show: ['Marked as not attended', 'We did not see you for this booking. Please call us if this is a mistake.'],
 };

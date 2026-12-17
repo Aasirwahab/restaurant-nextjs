@@ -15,7 +15,7 @@ export default async function AdminMenuPage() {
  return <>
   <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
    <div><h1 className="text-2xl font-bold">Menu</h1><p className="text-sm text-stone-600">{items.length} dishes. Changes appear on the website straight away.{owner ? '' : ' Staff can mark dishes sold out; the owner edits dishes.'}</p></div>
-   {owner && <Link href="/admin/menu/new" className="rounded bg-[var(--crimson)] px-4 py-2 font-semibold text-white">Add a dish</Link>}
+   {owner && <Link href="/admin/menu/new" className="rounded bg-[var(--indigo)] px-4 py-2 font-semibold text-white">Add a dish</Link>}
   </div>
   <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
    <table className="w-full min-w-[640px] text-left text-sm">
@@ -25,7 +25,7 @@ export default async function AdminMenuPage() {
      <td className="p-3">{item.category}</td>
      <td className="p-3 text-right tabular-nums">{money(item.price_fils)}</td>
      <td className="p-3"><AvailabilityToggle id={item.id} name={item.name} available={item.is_available}/></td>
-     {owner && <td className="p-3 text-right"><Link href={`/admin/menu/${item.id}`} className="font-medium text-[var(--crimson)] hover:underline">Edit</Link></td>}
+     {owner && <td className="p-3 text-right"><Link href={`/admin/menu/${item.id}`} className="font-medium text-[var(--indigo)] hover:underline">Edit</Link></td>}
     </tr>)}</tbody>
    </table>
   </div>

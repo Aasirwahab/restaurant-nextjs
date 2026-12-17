@@ -109,7 +109,7 @@ function HeroTable({dishes}:{dishes:Dish[]}) {
   <section ref={hero} className="hero rotating-hero" data-dish={dish.id} data-in-view={inView} data-transfer={transferring?'active':'idle'} data-intro={phase} data-details={detail?'open':'closed'} style={{background:dishBackground(previousDish)}} onPointerDown={swipeStart} onPointerMove={swipeMove} onPointerUp={e=>swipeEnd(e)} onPointerCancel={e=>swipeEnd(e,true)} onClickCapture={e=>{if(performance.now()<suppressClick.current){e.preventDefault();e.stopPropagation();}}}>
    <div className="hero-theme-surface" key={dish.id} style={{background:dishBackground(dish.id)}} aria-hidden="true"/>
    <div className="hero-copy">
-    <p className="eyebrow">鑊氣 <span>Chinese kitchen by the sea</span></p>
+    <p className="eyebrow">لومي <span>Emirati kitchen by the sea</span></p>
     <div className="dish-index">{String(index+1).padStart(2,'0')} / {String(dishes.length).padStart(2,'0')}<span>{dish.tag}</span></div>
     <h1 aria-label={dish.name}><span className="focus-title-lead">{profile.lead}</span><span>{profile.accent}</span></h1>
     <button ref={backButton} className="back-to-table" onClick={closeDetail} hidden={!detail}>← Back to the table</button>
@@ -137,16 +137,16 @@ function HeroTable({dishes}:{dishes:Dish[]}) {
        const angle=(i*angleStep+210)*Math.PI/180;
        const current=i===index;
        return <button type="button" className={`orbit-plate ${current?'current-plate':''}`} key={d.id} aria-label={`View ${d.name} details`} aria-expanded={current&&detail} aria-controls="hero-dish-details" onClick={()=>selectDish(i)} style={{'--dish-delay':`${i*85}ms`,left:`${(50+34*Math.cos(angle)).toFixed(3)}%`,top:`${(50+34*Math.sin(angle)).toFixed(3)}%`,transform:`translate(-50%,-50%) rotate(calc(${step*angleStep}deg + var(--dish-upright-offset, 0deg) - var(--hero-drag, 0deg)))`} as React.CSSProperties}>
-        <PaintedRing palette={dishThemes[d.id].ring}/>
+        <PaintedRing theme={dishThemes[d.id]}/>
         <span className="plate-photo"><Image src={photo(d.image)} alt="" fill sizes="(max-width:700px) 48vw, (min-width:1500px) 270px, 230px" preload={i===2} draggable={false}/></span>
        </button>;
       })}
      </div>
-     <div className="center-mark"><span>鑊氣</span><p>The art of<br/>a good evening.</p></div>
+     <div className="center-mark"><span>لومي</span><p>The art of<br/>a good evening.</p></div>
     </div>
-    {detail&&<div className="dish-focus-scene"><div className="focused-dish" style={{'--ring-hue':dish.id==='wontons'?'-85deg':'0deg'} as React.CSSProperties}><PaintedRing palette={dishThemes[dish.id].ring}/><Image ref={focusedImage} className="focused-dish-image" src={photo(dish.image)} alt={dish.name} fill sizes="(max-width:700px) 250px, (max-width:1100px) 330px, 450px"/><div className="focused-ingredient-cloud" data-count={profile.ingredients.length}>{profile.ingredients.map((ingredient,n)=><figure className={`focus-ingredient focus-ingredient-${n}`} key={ingredient.key} style={{'--ingredient-delay':`${n*75}ms`} as React.CSSProperties}><IngredientCutout ingredient={ingredient.key}/><figcaption><strong>{ingredient.label}</strong><span>{ingredient.note}</span></figcaption></figure>)}</div></div></div>}
+    {detail&&<div className="dish-focus-scene"><div className="focused-dish"><PaintedRing theme={dishThemes[dish.id]}/><Image ref={focusedImage} className="focused-dish-image" src={photo(dish.image)} alt={dish.name} fill sizes="(max-width:700px) 250px, (max-width:1100px) 330px, 450px"/><div className="focused-ingredient-cloud" data-count={profile.ingredients.length}>{profile.ingredients.map((ingredient,n)=><figure className={`focus-ingredient focus-ingredient-${n}`} key={ingredient.key} style={{'--ingredient-delay':`${n*75}ms`} as React.CSSProperties}><IngredientCutout ingredient={ingredient.key}/><figcaption><strong>{ingredient.label}</strong><span>{ingredient.note}</span></figcaption></figure>)}</div></div></div>}
    </div>
-   <div className="hero-bottom"><span>Fresh folds. Fierce fire. Sea air.</span><a href="#table">Take a seat ↓</a></div>
+   <div className="hero-bottom"><span>Warm spices. Fierce fire. Sea air.</span><a href="#table">Take a seat ↓</a></div>
   </section>
  </>;
 }

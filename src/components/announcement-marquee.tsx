@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 
-const announcements=['Chinese kitchen by the sea','Hand-folded dim sum','Fire, steam & good company','Wok hei, at full flame','The art of sharing a table','A little after dark'];
+const announcements=['Emirati kitchen by the sea','Slow-roasted lamb ouzi','Fire, steam & good company','Prawns over charcoal','The art of sharing a table','A little after dark'];
 export function AnnouncementMarquee(){
  const [paused,setPaused]=useState(false);
  return <aside className="restaurant-marquee" aria-label="Restaurant announcements" data-paused={paused}>

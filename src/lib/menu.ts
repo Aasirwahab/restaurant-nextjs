@@ -1,4 +1,5 @@
 import 'server-only';
+import { brandedDish, categoryName } from './menu-brand';
 import { unstable_cache } from 'next/cache';
 import { sql } from './db';
 import type { Dish, Menu } from '@/content/site';
@@ -13,7 +14,7 @@ export const getMenu = unstable_cache(async (): Promise<Menu> => {
         order by m.sort_order, m.name`,
   ]);
   return {
-    categories: ['All dishes', ...categoryRows.map(row => row.name as string)],
-    dishes: dishRows as Dish[],
+    categories: ['All dishes', ...categoryRows.map(row => categoryName(row.name as string))],
+    dishes: (dishRows as Dish[]).map(brandedDish),
   };
-}, ['menu'], { tags: ['menu'], revalidate: 300 });
+}, ['loomi-menu'], { tags: ['menu'], revalidate: 300 });

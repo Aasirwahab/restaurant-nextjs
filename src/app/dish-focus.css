@@ -4,7 +4,7 @@
 .rotating-hero[data-details="open"] .hero-copy{width:32%}
 .rotating-hero[data-details="open"] h1{font-size:clamp(54px,5vw,80px);margin-bottom:15px}
 .rotating-hero[data-details="open"] h1>span{display:block}
-.focus-title-lead{color:var(--cream)}
+.focus-title-lead{color:var(--ivory)}
 .rotating-hero[data-details="open"] .hero-copy>.description{display:block;font-size:13px;line-height:1.7;margin-bottom:15px;max-width:355px}
 .rotating-hero[data-details="open"] .hero-dish-details{max-width:365px;border:0;padding:0;margin:0}
 .hero-dish-details>h2{font-family:var(--font-body);font-size:9px;font-weight:700;letter-spacing:3px;line-height:1.4;margin:0 0 4px;color:#dfb58d}
@@ -31,7 +31,7 @@
 .focused-dish-image{object-fit:contain;border-radius:50%;filter:drop-shadow(3px 10px 12px #4c2d233b);animation:focus-plate-enter .65s cubic-bezier(.2,.65,.25,1) both;z-index:1}
 .focused-ingredient-cloud{position:absolute;inset:0;z-index:2}
 .focus-ingredient{position:absolute;display:flex;align-items:center;gap:8px;width:190px;margin:0;animation:focus-ingredient-enter .5s var(--ingredient-delay) both}
-.ingredient-cutout{display:block;flex-shrink:0;width:82px;height:82px;background-image:url('/images/ingredients/ingredient-atlas-clean.webp');background-size:400% 400%;background-repeat:no-repeat}
+.ingredient-cutout{display:block;flex-shrink:0;width:82px;height:82px;background-image:url('/images/ingredients/loomi.webp');background-size:400% 400%;background-repeat:no-repeat}
 .focus-ingredient figcaption{padding:7px 9px;border-radius:4px;background:#65503be8;color:#fff4df;box-shadow:0 3px 8px #3b27151c;white-space:nowrap}
 .focus-ingredient strong{display:block;font-size:11px;line-height:1.25;font-weight:800}
 .focus-ingredient figcaption>span{display:block;font-size:6px;letter-spacing:1.2px;text-transform:uppercase;margin-top:3px;color:#e2ccb2}

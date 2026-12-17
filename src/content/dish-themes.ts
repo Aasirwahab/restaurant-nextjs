@@ -1,12 +1,13 @@
-type DishTheme={light:string;base:string;deep:string;ring:readonly string[]};
+export type DishTheme = { light: string; base: string; deep: string };
+
 export const dishThemes:Record<string,DishTheme>={
- bao:{light:'#a51a3c',base:'#850b2b',deep:'#590c20',ring:['#b8d66a','#a3c94b','#7eaa2b','#c0d979','#9abd45','#91b540']},
- wontons:{light:'#8b3f20',base:'#66250f',deep:'#351409',ring:['#e95b37','#dc3c25','#a92e1b','#f5835a','#ca4028','#e64c28']},
- prawns:{light:'#9b5424',base:'#713512',deep:'#3c1d0d',ring:['#f89a42','#ed7629','#bf501b','#ffc078','#d86520','#ed8a33']},
- greens:{light:'#49734b',base:'#2b4c35',deep:'#152c22',ring:['#b2d478','#85b74d','#507e29','#c5e29b','#739c41','#99c55f']},
- duck:{light:'#81384c',base:'#542339',deep:'#2d1424',ring:['#e898a6','#cf6c80','#a63f5b','#f2bdc6','#bf5c76','#d28194']},
- rice:{light:'#a57838',base:'#795122',deep:'#40270e',ring:['#ecca68','#d9b044','#a88023','#f5dfa1','#c19939','#d8b652']},
- mango:{light:'#a47826',base:'#76501b',deep:'#402b10',ring:['#ffdb62','#efbd31','#c88e14','#ffe99b','#e4aa24','#f4cb43']},
- dandan:{light:'#9f4831',base:'#742b1b',deep:'#3e190f',ring:['#ec9d67','#da7946','#aa492a','#f7c29a','#c66b3c','#e48b52']},
+ bao:{light:'#e6644b',base:'#39387c',deep:'#101436'},
+ wontons:{light:'#ff7953',base:'#673565',deep:'#241032'},
+ prawns:{light:'#f54931',base:'#722750',deep:'#210f34'},
+ greens:{light:'#47bfb5',base:'#17617a',deep:'#0d1f40'},
+ duck:{light:'#d46048',base:'#56366f',deep:'#1f103e'},
+ rice:{light:'#6485ff',base:'#284997',deep:'#10183d'},
+ mango:{light:'#fda244',base:'#924056',deep:'#331533'},
+ dandan:{light:'#f98559',base:'#563896',deep:'#191545'},
 };
-export const dishBackground=(id:string)=>{const t=dishThemes[id]||dishThemes.bao;return `radial-gradient(ellipse at 18% 10%,${t.light} 0%,${t.base} 40%,${t.deep} 100%)`;};
+export const dishBackground=(id:string)=>{const t=dishThemes[id]||dishThemes.bao;return `radial-gradient(ellipse 55% 85% at 50% 88%,${t.light} 0%,${t.base} 54%,${t.deep} 100%)`;};

@@ -115,9 +115,9 @@ export function OpeningSequence({ phase, onPhase }: { phase: OpeningPhase; onPha
   <div className="opening-brand" ref={mark}>
    <div className="opening-embers" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{'--ember-x':`${((i*37)%101)-50}px`,'--ember-drift':`${((i*23)%61)-30}px`,'--ember-delay':`${(i%14)*.11}s`,'--ember-size':`${1+(i%3)*.7}px`,'--ember-duration':`${1.1+(i%6)*.17}s`} as React.CSSProperties}/>)}</div>
    <BrandMark/>
-   <p className="opening-tagline">Chinese kitchen</p><span className="opening-tagline-small">by the sea</span>
+   <p className="opening-tagline">Emirati kitchen</p><span className="opening-tagline-small">by the sea</span>
   </div>
-  <p className="opening-status" role="status">Firing up the wok<span aria-hidden="true">...</span></p>
+  <p className="opening-status" role="status">Lighting the grill<span aria-hidden="true">...</span></p>
   <button className="opening-skip" onClick={() => finish.current()}>Skip intro ↗</button>
  </div>;
 }

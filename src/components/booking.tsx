@@ -109,7 +109,7 @@ export function Booking() {
  </section>;
 
  return <section ref={sectionRef} className="table-booking section" id="booking" data-step={current} data-ready={Boolean(chosenTime&&fresh)} aria-labelledby="booking-title" onFocusCapture={e=>{if(narrow&&(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)){const field=e.target;requestAnimationFrame(()=>field.scrollIntoView({block:'center',behavior:'instant'}));}}}>
-  <div className="tb-head"><div><p className="eyebrow">A seat at our table</p><h2 id="booking-title" data-step-title tabIndex={-1}><span className="tb-desktop-title">A little closer.<br/>A little more Wok.</span><span className="tb-mobile-title">Book your table.</span></h2><p>Your favourite spot is just a few steps away.</p></div><span className="tb-head-note"><ShieldCheck size={18}/>Choose your table.<br/>Review before you request.</span></div>
+  <div className="tb-head"><div><p className="eyebrow">A seat at our table</p><h2 id="booking-title" data-step-title tabIndex={-1}><span className="tb-desktop-title">A little closer.<br/>A little more Loomi.</span><span className="tb-mobile-title">Book your table.</span></h2><p>Your favourite spot is just a few steps away.</p></div><span className="tb-head-note"><ShieldCheck size={18}/>Choose your table.<br/>Review before you request.</span></div>
   <ol className="tb-steps" aria-label="Booking progress">{STEPS.map((label,i)=><li key={label} aria-current={stepIndex===i?'step':undefined} data-complete={i<stepIndex}><button type="button" disabled={i>stepIndex||sending} onClick={()=>scrollToStep((['evening','table','details','review'] as BookingStep[])[i])}><span>{i<stepIndex?<Check size={14}/>:i+1}</span><div><small>Step {i+1}</small>{label}</div></button></li>)}</ol>
   <div className="tb-evening-intro"><h3>First, plan your evening.</h3><p>Choose a date, your group size and an available time. Then find your favourite table.</p></div>
 
@@ -140,7 +140,7 @@ export function Booking() {
      onPointerUp={endDrag} onPointerCancel={endDrag}>
      {d3&&<VenueScene state={sceneState} onChoose={choose}/>}
      {!d3&&<VenuePlan tables={tables} fresh={fresh} pickedId={scenePickedId} focus={focus} onChoose={choose}/>}
-     {d3&&<div className="tb-scene-caption" aria-hidden="true"><span>{focus||'The Wok · by the sea'}</span><small>{chosenTime&&fresh?'Select a table marker':'Explore the venue'}</small></div>}
+     {d3&&<div className="tb-scene-caption" aria-hidden="true"><span>{focus||'Loomi · by the sea'}</span><small>{chosenTime&&fresh?'Select a table marker':'Explore the venue'}</small></div>}
      <div className={`tb-floor${dragging ? ' dragging' : ''}`} style={floorStyle}>
       <div className="tb-sea"/>
       <div className="tb-sea-label">The best kind of sea view</div>
@@ -148,7 +148,7 @@ export function Booking() {
       <div className="tb-rug" style={{ left: `${SPOTS.L1.x}%`, top: `${SPOTS.L1.y}%` }}/>
       <div className="tb-rail tb-stand"/>
       <div className="tb-hedge" style={{ left: 0, width: '44%' }}/><div className="tb-hedge" style={{ left: '56%', width: '44%' }}/>
-      <div className="tb-wall wall-left"><span className="tb-fu">福</span></div>
+      <div className="tb-wall wall-left"><span className="tb-fu">✦</span></div>
       <div className="tb-wall wall-right"/>
       <div className="tb-low tb-stand" style={{ left: 0, width: '44%' }}/><div className="tb-low tb-stand" style={{ left: '56%', width: '44%' }}/>
       <div className="tb-counter" style={{ left: `${COUNTER.x}%`, top: `${COUNTER.y}%`, width: `${COUNTER.w}cqw`, height: `${COUNTER.h}cqw` }}>
@@ -213,7 +213,7 @@ export function Booking() {
      <button type="button" className="tb-link" onClick={() => scrollToStep('table')}><ArrowLeft size={14}/> Change table</button>
      <p className="tb-note">We use your name and phone number only to manage this booking.</p>
     </form> : <>
-     <span className="tb-panel-eyebrow">Your evening at The Wok</span><h3>Your table</h3>
+     <span className="tb-panel-eyebrow">Your evening at Loomi</span><h3>Your table</h3>
      {picked ? <><p className="tb-pick">{pickedName}</p><p className="tb-sub">{picked === 'auto' ? 'We’ll choose the best fit for your group.' : `${SPOTS[picked.label]?.view ?? picked.area} · ${picked.seats} seats`}</p></>
       : <p className="tb-sub">{!date ? 'Pick a date to begin.' : !chosenTime ? 'Now choose a time.' : tablesFailed ? 'Could not check tables. Please try again.' : !fresh ? 'Checking tables…' : free.length ? 'Tap a free table on the map.' : 'No tables free at this time. Try another time.'}</p>}
      <ul className="tb-facts">

@@ -1,4 +1,5 @@
 import 'server-only';
+import { brandedDish, categoryName } from './menu-brand';
 import { sql } from './db';
 
 export type AdminMenuItem = {
@@ -15,13 +16,13 @@ export async function getAdminMenu() {
         order by c.sort_order, m.sort_order, m.name`,
     sql`select id, name from categories order by sort_order, id`,
   ]);
-  return { items: items as AdminMenuItem[], categories: categories as Category[] };
+  return { items: (items as AdminMenuItem[]).map(brandedDish), categories: (categories as Category[]).map(c => ({...c, name:categoryName(c.name)})) };
 }
 
 export async function getAdminMenuItem(id: string) {
   const rows = await sql`select m.id, m.name, m.category_id, c.name as category, m.price_fils, m.description, m.image, m.tag, m.is_available, m.sort_order
     from menu_items m join categories c on c.id = m.category_id where m.id = ${id}`;
-  return (rows[0] as AdminMenuItem | undefined) ?? null;
+  return rows[0] ? brandedDish(rows[0] as AdminMenuItem) : null;
 }
 
 /** Images must be a file in public/images or an Unsplash photo id, the two sources next/image allows. */

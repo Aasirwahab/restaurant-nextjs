@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { TrackBooking } from '@/components/track-booking';
 
-export const metadata: Metadata = { title: 'Check my booking', description: 'See the status of your table request at The Wok, or cancel it.', alternates: { canonical: '/my-booking' }, robots: { index: false } };
+export const metadata: Metadata = { title: 'Check my booking', description: 'See the status of your table request at Loomi, or cancel it.', alternates: { canonical: '/my-booking' }, robots: { index: false } };
 
 export default async function MyBooking({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
  const { ref } = await searchParams;

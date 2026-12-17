@@ -1,22 +1,22 @@
 :root{--marquee-height:30px}
 body{padding-bottom:var(--marquee-height)}
-.header{top:20px;left:50%;right:auto;width:min(1200px,calc(100% - 96px));min-height:64px;padding:6px 12px 6px 24px;transform:translateX(-50%);gap:24px;z-index:50;border-color:#eabf32;background:#a41931f5;box-shadow:0 10px 30px #43071830}
+.header{top:20px;left:50%;right:auto;width:min(1200px,calc(100% - 96px));min-height:64px;padding:6px 12px 6px 24px;transform:translateX(-50%);gap:24px;z-index:50;border-color:var(--apricot);background:#20265bf5;box-shadow:0 10px 30px #0c123130}
 .header .logo{width:90px;height:48px}
 .header .logo .brand-mark{width:88px}
 .header .desktop-navigation{display:flex;align-items:center;justify-content:center;gap:18px;margin:auto}
-.header .desktop-navigation a{font-size:11px;font-weight:800;letter-spacing:.8px;line-height:1;padding:11px 8px;border-radius:30px;color:#edc4be;transition:background-color .2s,color .2s}
-.header .desktop-navigation a:hover{color:#fff3de}
-.header .desktop-navigation a[aria-current="page"]{padding-inline:17px;background:var(--yellow);color:#381b0a;box-shadow:0 3px 12px #ffc80035}
+.header .desktop-navigation a{font-size:11px;font-weight:800;letter-spacing:.8px;line-height:1;padding:11px 8px;border-radius:30px;color:var(--sand);transition:background-color .2s,color .2s}
+.header .desktop-navigation a:hover{color:var(--ivory)}
+.header .desktop-navigation a[aria-current="page"]{padding-inline:17px;background:var(--apricot);color:#0c1231;box-shadow:0 3px 12px #ffae5235}
 .header .header-booking{display:flex;flex-shrink:0;gap:13px;min-height:46px;padding:7px 8px 7px 20px;font-size:11px;letter-spacing:.9px}
-.header-booking>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--crimson);color:#fff7e5;font-size:17px;font-weight:400}
+.header-booking>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--indigo);color:var(--ivory);font-size:17px;font-weight:400}
 .mobile-header-menu{display:none}
-.restaurant-marquee{position:fixed;left:0;right:0;bottom:0;height:var(--marquee-height);overflow:hidden;background:#bf1733;color:#fff3df;border-top:2px solid #f5bf32;box-shadow:0 -3px 12px #bd2b2440;z-index:40;line-height:1}
+.restaurant-marquee{position:fixed;left:0;right:0;bottom:0;height:var(--marquee-height);overflow:hidden;background:#393f82;color:var(--ivory);border-top:2px solid var(--apricot);box-shadow:0 -3px 12px #0c123140;z-index:40;line-height:1}
 .marquee-track{display:flex;width:max-content;height:100%;animation:restaurant-marquee 42s linear infinite;will-change:transform}
 .marquee-content{display:flex;align-items:center;flex-shrink:0;justify-content:space-around;min-width:100vw;gap:32px;padding-inline:24px;height:100%}
 .marquee-item{display:inline-flex;align-items:center;gap:32px;flex-shrink:0;white-space:nowrap}
 .marquee-item>span{font-size:9px;line-height:1;font-weight:750;letter-spacing:2.2px;text-transform:uppercase}
-.marquee-item>b{font-size:12px;font-weight:400;color:#ffd54b}
-.marquee-toggle{position:absolute;right:4px;top:1px;width:24px;height:24px;display:grid;place-items:center;border:1px solid #f4d2b955;border-radius:50%;background:#a80f2e;color:#fff5df;font-size:10px;line-height:1;cursor:pointer}
+.marquee-item>b{font-size:12px;font-weight:400;color:#ffcd89}
+.marquee-toggle{position:absolute;right:4px;top:1px;width:24px;height:24px;display:grid;place-items:center;border:1px solid #f4d2b955;border-radius:50%;background:var(--indigo);color:var(--ivory);font-size:10px;line-height:1;cursor:pointer}
 .restaurant-marquee[data-paused="true"] .marquee-track{animation-play-state:paused}
 .rotating-hero{height:calc(100svh - var(--marquee-height));min-height:740px;max-height:none;padding-top:142px;padding-bottom:65px}
 .rotating-hero .hero-copy{width:36%;max-width:470px;padding-top:0}
@@ -53,16 +53,16 @@ body{padding-bottom:var(--marquee-height)}
  .header .logo .brand-mark{width:74px}
  .header .desktop-navigation,.header .header-booking{display:none}
  .mobile-header-menu{display:block;position:static}
- .mobile-header-menu>summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;list-style:none;width:34px;height:34px;border:1px solid #e7bdb67a;border-radius:50%;cursor:pointer}
+ .mobile-header-menu>summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;list-style:none;width:34px;height:34px;border:1px solid #ffe0bb7a;border-radius:50%;cursor:pointer}
  .mobile-header-menu>summary::-webkit-details-marker{display:none}
- .mobile-header-menu>summary>span{width:12px;height:1px;background:#f2d4c3;transition:transform .2s}
+ .mobile-header-menu>summary>span{width:12px;height:1px;background:var(--sand);transition:transform .2s}
  .mobile-header-menu[open]>summary{gap:0}
  .mobile-header-menu[open]>summary>span:first-child{transform:translateY(.5px) rotate(45deg)}
  .mobile-header-menu[open]>summary>span:last-child{transform:translateY(-.5px) rotate(-45deg)}
- .header .mobile-header-menu nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:flex;flex-direction:column;gap:0;margin:0;padding:12px 20px 18px;background:#8d122bf9;border:1px solid #dab242;border-radius:20px;box-shadow:0 12px 30px #40071138}
- .header .mobile-header-menu nav a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid #d8949b45;font-size:12px;color:var(--cream)}
- .header .mobile-header-menu nav a[aria-current="page"]{color:var(--yellow)}
- .header .mobile-header-menu nav a.mobile-booking{border:0;border-radius:24px;background:var(--yellow);color:#3d1d0c;margin-top:14px;padding:14px 18px}
+ .header .mobile-header-menu nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:flex;flex-direction:column;gap:0;margin:0;padding:12px 20px 18px;background:#101433f9;border:1px solid var(--apricot);border-radius:20px;box-shadow:0 12px 30px #0c123138}
+ .header .mobile-header-menu nav a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid #df9b7745;font-size:12px;color:var(--ivory)}
+ .header .mobile-header-menu nav a[aria-current="page"]{color:var(--apricot)}
+ .header .mobile-header-menu nav a.mobile-booking{border:0;border-radius:24px;background:var(--apricot);color:#0c1231;margin-top:14px;padding:14px 18px}
  .marquee-content{gap:22px;padding-inline:20px;justify-content:flex-start}
  .marquee-item{gap:22px}
  .marquee-item>span{font-size:8px;letter-spacing:1.6px}

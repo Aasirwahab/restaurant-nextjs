@@ -16,7 +16,7 @@ export async function emailStaff(subject: string, lines: string[]) {
       method: 'POST',
       headers: { 'api-key': key, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        sender: { name: 'The Wok bookings', email: from },
+        sender: { name: 'Loomi bookings', email: from },
         to: to.split(',').map(s => s.trim()).filter(Boolean).map(email => ({ email })),
         subject,
         htmlContent: `<p>${lines.map(esc).join('<br>')}</p><p><a href="${esc(admin)}">Open the Bookings page</a></p>`,

@@ -9,7 +9,7 @@ export function InviteForm() {
  return <form action={action} className="mb-6 flex flex-wrap items-end gap-3 rounded-lg bg-white p-4 shadow-sm">
   <label className="min-w-60 flex-1 font-medium">Email<input name="email" type="email" required autoComplete="off" className={field}/></label>
   <label className="font-medium">Role<select name="role" className={field}><option value="staff">Staff</option><option value="owner">Owner</option></select></label>
-  <button disabled={sending} className="rounded bg-[var(--crimson)] px-5 py-2 font-semibold text-white">{sending ? 'Sending…' : 'Invite'}</button>
+  <button disabled={sending} className="rounded bg-[var(--indigo)] px-5 py-2 font-semibold text-white">{sending ? 'Sending…' : 'Invite'}</button>
   <p role="status" className={`w-full text-sm ${state.error ? 'text-red-700' : 'text-green-700'}`}>{state.error ?? (state.sent && `Invitation sent to ${state.sent}.`)}</p>
  </form>;
 }

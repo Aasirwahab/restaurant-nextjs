@@ -24,9 +24,9 @@ function messageFor(b: AdminBooking) {
  const guests = `${b.party_size} ${b.party_size === 1 ? 'guest' : 'guests'}`;
  const where = b.table_label ? `table ${b.table_label} (${b.area})` : b.area;
  const when = whenText.format(new Date(b.booking_at));
- if (b.status === 'confirmed') return { label: 'Send confirmation', text: `Hello ${b.customer_name}, your table at The Wok is confirmed: ${guests}, ${where}, ${when}. Reference ${b.reference}. We look forward to seeing you! If anything changes, just reply here.` };
- if (b.status === 'cancelled') return { label: 'WhatsApp', text: `Hello ${b.customer_name}, your booking at The Wok for ${when} (reference ${b.reference}) has been cancelled. Reply here if you would like to book another time.` };
- return { label: 'WhatsApp', text: `Hello ${b.customer_name}, this is The Wok. We received your table request for ${guests} on ${when} (reference ${b.reference}). We will confirm it shortly.` };
+ if (b.status === 'confirmed') return { label: 'Send confirmation', text: `Hello ${b.customer_name}, your table at Loomi is confirmed: ${guests}, ${where}, ${when}. Reference ${b.reference}. We look forward to seeing you! If anything changes, just reply here.` };
+ if (b.status === 'cancelled') return { label: 'WhatsApp', text: `Hello ${b.customer_name}, your booking at Loomi for ${when} (reference ${b.reference}) has been cancelled. Reply here if you would like to book another time.` };
+ return { label: 'WhatsApp', text: `Hello ${b.customer_name}, this is Loomi. We received your table request for ${guests} on ${when} (reference ${b.reference}). We will confirm it shortly.` };
 }
 const tableLook: Record<string, string> = {
  free: 'border-emerald-300 bg-emerald-50',
@@ -58,7 +58,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
     <h1 className="text-2xl font-bold">Bookings</h1>
     <p className="text-sm text-stone-600">{waiting.length} waiting for confirmation. Times are Dubai time.</p>
    </div>
-   <a href="#add" className="rounded bg-[var(--crimson)] px-4 py-2 text-sm font-semibold text-white">+ Add booking</a>
+   <a href="#add" className="rounded bg-[var(--indigo)] px-4 py-2 text-sm font-semibold text-white">+ Add booking</a>
   </div>
 
   {waiting.length > 0 && <section className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-3" aria-labelledby="waiting-title">
@@ -113,7 +113,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
 function Phone({ b }: { b: AdminBooking }) {
  if (b.phone === 'walk-in') return <span className="text-stone-500">Walk-in</span>;
  const { label, text } = messageFor(b);
- return <span><a href={`tel:${b.phone}`} className="font-medium hover:underline">{b.phone}</a> · <a href={whatsapp(b.phone, text)} target="_blank" rel="noreferrer" className="font-semibold text-[var(--crimson)] hover:underline">{label}</a></span>;
+ return <span><a href={`tel:${b.phone}`} className="font-medium hover:underline">{b.phone}</a> · <a href={whatsapp(b.phone, text)} target="_blank" rel="noreferrer" className="font-semibold text-[var(--indigo)] hover:underline">{label}</a></span>;
 }
 
 function Legend() {

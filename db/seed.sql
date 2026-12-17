@@ -1,23 +1,23 @@
 -- Demo data only. Prices, hours and zones are sample values, not a real restaurant's.
 
 insert into categories (slug, name, sort_order) values
-  ('dim-sum',         'Dim sum',         1),
-  ('from-the-wok',    'From the wok',    2),
-  ('roast',           'Roast',           3),
-  ('noodles-rice',    'Noodles & rice',  4),
+  ('dim-sum',         'House plates',         1),
+  ('from-the-wok',    'Grill & greens',    2),
+  ('roast',           'Slow roast',           3),
+  ('noodles-rice',    'Rice & wraps',  4),
   ('something-sweet', 'Something sweet', 5);
 
 insert into menu_items (id, category_id, name, description, price_fils, image, tag, sort_order)
 select v.id, c.id, v.name, v.description, v.price_fils, v.image, v.tag, v.sort_order
 from (values
-  ('wontons', 'dim-sum',         'Red oil wontons',        'Silky folds, Sichuan chilli oil, black vinegar, and a little fire.', 3800, '/images/dishes/red-oil-wontons.webp', 'A little heat', 1),
-  ('prawns',  'from-the-wok',    'Kung pao prawns',        'Tiger prawns tossed at full flame with dried chillies, cashews, and numbing Sichuan pepper.', 7200, '/images/dishes/kung-pao-prawns.webp', 'From the wok', 2),
-  ('bao',     'dim-sum',         'Truffle xiao long bao',  'Delicate soup dumplings, black truffle, and ginger vinegar. Folded by hand, steamed to order.', 4800, '/images/dishes/truffle-bao.webp', 'Folded by hand', 3),
-  ('duck',    'roast',           'Cantonese roast duck',   'Mahogany skin, tender slow-roasted duck, plum sauce, cucumber, and spring onion.', 9800, '/images/dishes/cantonese-roast-duck.webp', 'Low & slow', 4),
-  ('rice',    'noodles-rice',    'XO prawn fried rice',    'Smoky jasmine rice, prawns, golden egg, spring onion, and our house XO sauce.', 5200, '/images/dishes/xo-prawn-rice.webp', 'Comfort, elevated', 5),
-  ('mango',   'something-sweet', 'Mango pomelo sago',      'Mango cream, sago pearls, fresh pomelo, and mint. A bright finish.', 2800, 'photo-1488477181946-6428a0291777', 'One last spoon', 6),
-  ('greens',  'from-the-wok',    'Garlic baby pak choi',   'Wok-charred baby pak choi, golden garlic, dried chilli, and a whisper of sesame.', 3200, 'photo-1540420773420-3366772f4999', 'Fresh from the wok', 7),
-  ('dandan',  'noodles-rice',    'Dan dan noodles',        'Noodles in chilli-sesame sauce, crispy minced chicken, peanuts, and spring onion.', 4400, 'photo-1569718212165-3a8278d5f624', 'A little Sichuan soul', 8)
+  ('wontons', 'dim-sum',         'Cheese Sambousek',        'Crisp pastry filled with white cheese and mint, served with cool garlic yogurt.', 3800, '/images/dishes/sambousek.webp', 'Hand-folded', 1),
+  ('prawns',  'from-the-wok',    'Bezar Prawns',        'Jumbo prawns grilled over charcoal with Emirati bezar, fresh lime and coriander.', 7200, '/images/dishes/prawns.webp', 'Over charcoal', 2),
+  ('bao',     'dim-sum',         'Chicken Machboos',  'Roast chicken on spiced basmati rice with black lime and crisp fried onions.', 4800, '/images/dishes/machboos.webp', 'With black lime', 3),
+  ('duck',    'roast',           'Lamb Ouzi',   'Slow-roasted lamb shank over fragrant rice with sweet peas and toasted almonds.', 9800, '/images/dishes/ouzi.webp', 'Low & slow', 4),
+  ('rice',    'noodles-rice',    'Fish Sayadieh',    'Grilled sea bream with lemon, herbs and rice browned with caramelised onions.', 5200, '/images/dishes/sayadieh.webp', 'From the sea', 5),
+  ('mango',   'something-sweet', 'Date Luqaimat',      'Golden dumplings drizzled with date syrup and sprinkled with toasted sesame.', 2800, '/images/dishes/luqaimat.webp', 'Sweet finish', 6),
+  ('greens',  'from-the-wok',    'Mint Fattoush',   'Cucumber, tomatoes and radishes tossed with mint, sumac and shards of toasted pita.', 3200, '/images/dishes/fattoush.webp', 'Garden fresh', 7),
+  ('dandan',  'noodles-rice',    'Chicken Shawarma',        'Spiced chicken wrapped in warm pita with crunchy pickles and garlic sauce.', 4400, '/images/dishes/shawarma.webp', 'Off the spit', 8)
 ) as v(id, category_slug, name, description, price_fils, image, tag, sort_order)
 join categories c on c.slug = v.category_slug;
 
